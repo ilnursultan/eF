@@ -3,5 +3,11 @@
   "avatarVer": 1797450460974,
   "banner": "assets/banner.webp",
   "bannerVer": 1797452890716,
-  "cards": []
+  "cards": [
+    {
+      "id": "1797452903592_0_3nbt",
+      "pos": "gk",
+      "path": "cards/1797452903592_0_3nbt.webp"
+    }
+  ]
 }
