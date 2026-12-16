@@ -1,13 +1,18 @@
 {
   "avatar": "assets/avatar.webp",
   "avatarVer": 1797450460974,
-  "banner": "",
-  "bannerVer": 1,
+  "banner": "assets/banner.webp",
+  "bannerVer": 1797452890716,
   "cards": [
     {
       "id": "1797450377466_0_61tf",
       "pos": "cb",
       "path": "cards/1797450377466_0_61tf.webp"
+    },
+    {
+      "id": "1797452575247_0_bvit",
+      "pos": "cmf",
+      "path": "cards/1797452575247_0_bvit.webp"
     }
   ]
 }
