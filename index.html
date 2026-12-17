@@ -401,7 +401,6 @@
       pointer-events: none;
     }
 
-    /* Ненавязчивый индикатор нескольких версий в правом нижнем углу */
     .ver-badge {
       position: absolute;
       bottom: 4px;
@@ -1009,7 +1008,7 @@
   </div>
 
   <input class="visually-hidden-input" type="file" id="fileInput" accept="image/*" multiple />
-  <input class="visually-hidden-input" type="file" id="versionInput" accept="image/*" />
+  <input class="visually-hidden-input" type="file" id="versionInput" accept="image/*" multiple />
   <input class="visually-hidden-input" type="file" id="avatarInput" accept="image/*" />
   <input class="visually-hidden-input" type="file" id="bannerInput" accept="image/*" />
 
@@ -1050,7 +1049,7 @@
     <div class="versions-bar hidden" id="versionsBar"></div>
 
     <div class="viewer-edit-bar" id="viewerEditBar">
-      <label class="v-btn-sm" for="versionInput">+ Версия</label>
+      <label class="v-btn-sm" for="versionInput">+ Версии</label>
       <button class="v-btn-sm set-main" id="setMainVerBtn" type="button">На сайт</button>
     </div>
 
@@ -1670,36 +1669,46 @@
       showToast(`Версия ${previewVerIndex + 1} выбрана для сайта`);
     });
 
+    // Добавление сразу нескольких версий к открытой карточке
     document.getElementById("versionInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !activeCardId || !isEditMode) return;
+      const files = Array.from(e.target.files || []);
+      if (!files.length || !activeCardId || !isEditMode) return;
       const cardIdx = state.cards.findIndex((c) => c.id === activeCardId);
       if (cardIdx === -1) return;
 
-      setSyncState("syncing", "VER...");
-      try {
-        const { dataUrl, base64, ext } = await processImagePreserveRatio(file, 520, 0.88);
-        const norm = normalizeCard(state.cards[cardIdx]);
-        const verNum = norm.versions.length + 1;
-        const path = `cards/${norm.id}_v${verNum}_${Date.now().toString(36)}.${ext}`;
+      let addedCount = 0;
+      setSyncState("syncing", `0/${files.length}`);
 
-        await uploadFileToGitHub(path, base64, `Add version ${verNum} for ${norm.id}`);
-        norm.versions.push({ path, previewDataUrl: dataUrl });
-        const newVerIdx = norm.versions.length - 1;
-        state.cards[cardIdx] = norm;
+      for (let i = 0; i < files.length; i++) {
+        setSyncState("syncing", `${i + 1}/${files.length}`);
+        try {
+          const { dataUrl, base64, ext } = await processImagePreserveRatio(files[i], 520, 0.88);
+          const norm = normalizeCard(state.cards[cardIdx]);
+          const verNum = norm.versions.length + 1;
+          const path = `cards/${norm.id}_v${verNum}_${Date.now().toString(36)}_${i}.${ext}`;
 
-        previewVerIndex = newVerIdx;
-        localStorage.setItem("ef_cached_state", JSON.stringify(state));
-        renderViewerVersions(norm);
-        render();
-        await saveManifestToGitHub();
-        showToast(`Добавлена версия #${verNum}`);
-      } catch (err) {
-        console.error(err);
-        setSyncState("error", "ERROR");
-        showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
+          await uploadFileToGitHub(path, base64, `Add version ${verNum} for ${norm.id}`);
+          norm.versions.push({ path, previewDataUrl: dataUrl });
+          previewVerIndex = norm.versions.length - 1;
+          state.cards[cardIdx] = norm;
+          addedCount++;
+
+          localStorage.setItem("ef_cached_state", JSON.stringify(state));
+          renderViewerVersions(norm);
+          render();
+        } catch (err) {
+          console.error(err);
+          setSyncState("error", "ERROR");
+          showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
+          break;
+        }
       }
+
       e.target.value = "";
+      if (addedCount > 0) {
+        await saveManifestToGitHub();
+        showToast(addedCount === 1 ? "Добавлена 1 версия" : `Добавлено версий: ${addedCount}`);
+      }
     });
 
     function bindSortDrag() {
