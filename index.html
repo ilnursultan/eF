@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#121613" />
+  <title>Состав Арсенала | eFootball</title>
   <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
-  <title>Карточки Арсенала | eFootball</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -60,8 +60,26 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .profile-hero {
+    /* Тонкая фоновая текстура (шум) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .profile-hero,
+    .pos-strip,
+    main {
       position: relative;
+      z-index: 2;
+    }
+
+    .profile-hero {
       max-width: 560px;
       margin: 0 auto;
       background: transparent;
@@ -462,6 +480,7 @@
       line-height: 1.55;
     }
 
+    /* Нижняя панель с «тактильной тишиной» при скролле */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -474,6 +493,18 @@
       pointer-events: none;
       z-index: 35;
       padding: 0 14px;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+
+    .bottom-dock.quiet {
+      opacity: 0.28;
+      transform: translateY(10px);
+    }
+
+    .bottom-dock.quiet:hover,
+    .bottom-dock.quiet:active {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .cols-dock {
@@ -650,6 +681,7 @@
       color: var(--lime);
     }
 
+    /* Просмотр карточки + 3D наклон + блик + свайпы */
     .viewer {
       position: fixed;
       inset: 0;
@@ -661,6 +693,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      perspective: 950px;
       padding: calc(16px + var(--safe-top)) 16px calc(20px + var(--safe-bottom));
       opacity: 0;
       pointer-events: none;
@@ -673,24 +706,31 @@
     }
 
     .viewer-card {
+      position: relative;
       width: min(72vw, 290px);
       max-height: 54dvh;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88), 0 0 32px rgba(114, 230, 34, 0.08);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
+      transform-style: preserve-3d;
+      touch-action: none;
       opacity: 0;
-      transform: scale(0.92) translateY(8px);
+      transform: scale(0.92) translateY(8px) rotateX(0deg) rotateY(0deg);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     .viewer.open .viewer-card {
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: scale(1) translateY(0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+
+    .viewer-card.tilting {
+      transition: none;
     }
 
     .viewer-card img {
@@ -700,6 +740,28 @@
       object-fit: contain;
       display: block;
       border-radius: 14px;
+      pointer-events: none;
+    }
+
+    /* Стеклянный блик поверх карточки */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle at var(--gx, 50%) var(--gy, 25%),
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 255, 255, 0.07) 28%,
+        rgba(255, 255, 255, 0) 62%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .viewer.open .card-glare {
+      opacity: 0.75;
     }
 
     .versions-bar {
@@ -710,6 +772,7 @@
       gap: 7px;
       max-width: 360px;
       margin-bottom: 12px;
+      touch-action: pan-y;
       opacity: 0;
       transform: translateY(6px);
       transition: transform 0.22s ease 0.03s, opacity 0.2s ease 0.03s;
@@ -768,7 +831,7 @@
     .viewer-edit-bar {
       display: none;
       gap: 8px;
-      width: min(82vw, 340px);
+      width: min(86vw, 350px);
       margin-bottom: 8px;
       opacity: 0;
       transform: translateY(6px);
@@ -808,10 +871,23 @@
       color: var(--lime-text);
     }
 
+    .v-btn-sm.del-ver {
+      flex: 0 0 auto;
+      padding: 0 11px;
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+    }
+
+    .v-btn-sm.del-ver[disabled] {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
     .viewer-actions {
       display: flex;
       gap: 10px;
-      width: min(82vw, 340px);
+      width: min(86vw, 350px);
       opacity: 0;
       transform: translateY(8px);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.04s, opacity 0.2s ease 0.04s;
@@ -989,7 +1065,7 @@
 
   <main id="content"></main>
 
-  <div class="bottom-dock">
+  <div class="bottom-dock" id="bottomDock">
     <div class="cols-dock">
       <span class="cols-dock-label">В ряд</span>
       <div class="cols-switch" id="colsSwitch" aria-label="Карточек в строке">
@@ -1046,6 +1122,7 @@
   <div class="viewer" id="viewer">
     <div class="viewer-card" id="viewerCard">
       <img id="viewerImg" src="" alt="" />
+      <div class="card-glare" id="cardGlare"></div>
     </div>
 
     <div class="versions-bar hidden" id="versionsBar"></div>
@@ -1053,6 +1130,7 @@
     <div class="viewer-edit-bar" id="viewerEditBar">
       <label class="v-btn-sm" for="versionInput">+ Версии</label>
       <button class="v-btn-sm set-main" id="setMainVerBtn" type="button">На сайт</button>
+      <button class="v-btn-sm del-ver" id="delVerBtn" type="button" title="Удалить версию">Уд. вер.</button>
     </div>
 
     <div class="viewer-actions" id="viewerActions">
@@ -1587,10 +1665,26 @@
       }
     }
 
+    // Список карточек в текущем отображении для удобного свайпа влево/вправо
+    function getVisibleCardsSequence() {
+      const visiblePositions = activeFilter === "all"
+        ? POSITIONS.filter((p) => state.cards.some((c) => c.pos === p.id))
+        : POSITIONS.filter((p) => p.id === activeFilter);
+
+      const list = [];
+      for (const pos of visiblePositions) {
+        for (const c of state.cards.filter((item) => item.pos === pos.id)) {
+          list.push(normalizeCard(c));
+        }
+      }
+      return list;
+    }
+
     function renderViewerVersions(card) {
       const norm = normalizeCard(card);
       const bar = document.getElementById("versionsBar");
       const setMainBtn = document.getElementById("setMainVerBtn");
+      const delVerBtn = document.getElementById("delVerBtn");
 
       if (previewVerIndex < 0 || previewVerIndex >= norm.versions.length) {
         previewVerIndex = norm.mainIndex;
@@ -1617,6 +1711,17 @@
       const isCurrentMain = previewVerIndex === norm.mainIndex;
       setMainBtn.classList.toggle("active-main", isCurrentMain);
       setMainBtn.textContent = isCurrentMain ? "На сайте ✓" : "На сайт";
+      delVerBtn.disabled = norm.versions.length <= 1;
+    }
+
+    function resetCardTilt() {
+      const vc = document.getElementById("viewerCard");
+      const glare = document.getElementById("cardGlare");
+      vc.classList.remove("tilting");
+      vc.style.setProperty("--rx", "0deg");
+      vc.style.setProperty("--ry", "0deg");
+      glare.style.setProperty("--gx", "50%");
+      glare.style.setProperty("--gy", "25%");
     }
 
     function openCardViewer(cardId) {
@@ -1627,12 +1732,112 @@
 
       activeCardId = card.id;
       previewVerIndex = card.mainIndex;
+      resetCardTilt();
       renderViewerVersions(card);
 
       requestAnimationFrame(() => {
         viewer.classList.add("open");
       });
     }
+
+    // 3D наклон, стеклянный блик и свайп между карточками в окне просмотра
+    const viewerCard = document.getElementById("viewerCard");
+    const cardGlare = document.getElementById("cardGlare");
+    let gestureStartX = 0;
+    let gestureStartY = 0;
+    let gestureMovedX = 0;
+    let isCardGestureActive = false;
+
+    viewerCard.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      isCardGestureActive = true;
+      gestureStartX = e.clientX;
+      gestureStartY = e.clientY;
+      gestureMovedX = 0;
+      viewerCard.classList.add("tilting");
+      viewerCard.setPointerCapture(e.pointerId);
+    });
+
+    viewerCard.addEventListener("pointermove", (e) => {
+      if (!isCardGestureActive) return;
+      const rect = viewerCard.getBoundingClientRect();
+      const dx = e.clientX - gestureStartX;
+      gestureMovedX = dx;
+
+      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+
+      const ry = (relX - 0.5) * 18;
+      const rx = (0.5 - relY) * 18;
+      const shiftX = Math.max(-28, Math.min(28, dx * 0.22));
+
+      viewerCard.style.transform = `scale(1) translate3d(${shiftX}px, 0, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      cardGlare.style.setProperty("--gx", `${(relX * 100).toFixed(1)}%`);
+      cardGlare.style.setProperty("--gy", `${(relY * 100).toFixed(1)}%`);
+    });
+
+    function endCardGesture(e) {
+      if (!isCardGestureActive) return;
+      isCardGestureActive = false;
+      if (e && viewerCard.hasPointerCapture(e.pointerId)) {
+        viewerCard.releasePointerCapture(e.pointerId);
+      }
+
+      const deltaX = gestureMovedX;
+      const deltaY = e ? e.clientY - gestureStartY : 0;
+
+      viewerCard.classList.remove("tilting");
+      viewerCard.style.transform = "";
+      cardGlare.style.setProperty("--gx", "50%");
+      cardGlare.style.setProperty("--gy", "25%");
+
+      // Свайп влево/вправо меняет карточку на соседнюю в текущей выборке
+      if (Math.abs(deltaX) > 54 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && activeCardId) {
+        const seq = getVisibleCardsSequence();
+        const curPos = seq.findIndex((c) => c.id === activeCardId);
+        if (curPos !== -1 && seq.length > 1) {
+          const nextPos = deltaX < 0
+            ? (curPos + 1) % seq.length
+            : (curPos - 1 + seq.length) % seq.length;
+          const nextCard = seq[nextPos];
+          activeCardId = nextCard.id;
+          previewVerIndex = nextCard.mainIndex;
+          renderViewerVersions(nextCard);
+        }
+        return;
+      }
+
+      // Лёгкий тап по карточке без свайпа закрывает просмотр
+      if (Math.hypot(deltaX, deltaY) < 10) {
+        viewer.classList.remove("open");
+      }
+    }
+
+    viewerCard.addEventListener("pointerup", endCardGesture);
+    viewerCard.addEventListener("pointercancel", endCardGesture);
+
+    // Свайп по панели миниатюр версий переключает версии карточки
+    const versionsBar = document.getElementById("versionsBar");
+    let verSwipeStartX = 0;
+
+    versionsBar.addEventListener("pointerdown", (e) => {
+      verSwipeStartX = e.clientX;
+    });
+
+    versionsBar.addEventListener("pointerup", (e) => {
+      if (!activeCardId) return;
+      const dx = e.clientX - verSwipeStartX;
+      if (Math.abs(dx) < 32) return;
+      const card = state.cards.find((c) => c.id === activeCardId);
+      if (!card) return;
+      const norm = normalizeCard(card);
+      if (norm.versions.length <= 1) return;
+
+      previewVerIndex = dx < 0
+        ? (previewVerIndex + 1) % norm.versions.length
+        : (previewVerIndex - 1 + norm.versions.length) % norm.versions.length;
+      renderViewerVersions(norm);
+    });
 
     document.getElementById("content").addEventListener("click", (e) => {
       if (isDraggingCard) return;
@@ -1671,7 +1876,58 @@
       showToast(`Версия ${previewVerIndex + 1} выбрана для сайта`);
     });
 
-    // Добавление сразу нескольких версий к открытой карточке
+    // Удаление отдельной выбранной версии карточки
+    document.getElementById("delVerBtn").addEventListener("click", async () => {
+      if (!activeCardId || !isEditMode) return;
+      const idx = state.cards.findIndex((c) => c.id === activeCardId);
+      if (idx === -1) return;
+
+      const norm = normalizeCard(state.cards[idx]);
+      if (norm.versions.length <= 1) {
+        showToast("Осталась единственная версия");
+        return;
+      }
+
+      const removedIdx = previewVerIndex;
+      const removedVer = norm.versions[removedIdx];
+      const prevCard = JSON.parse(JSON.stringify(norm));
+
+      norm.versions.splice(removedIdx, 1);
+
+      if (norm.mainIndex === removedIdx) {
+        norm.mainIndex = 0;
+      } else if (norm.mainIndex > removedIdx) {
+        norm.mainIndex -= 1;
+      }
+
+      norm.path = norm.versions[norm.mainIndex].path;
+      norm.previewDataUrl = norm.versions[norm.mainIndex].previewDataUrl || "";
+      previewVerIndex = Math.min(removedIdx, norm.versions.length - 1);
+      state.cards[idx] = norm;
+
+      localStorage.setItem("ef_cached_state", JSON.stringify(state));
+      renderViewerVersions(norm);
+      render();
+
+      try {
+        setSyncState("syncing", "DEL VER...");
+        if (removedVer && removedVer.path) {
+          await deleteFileFromGitHub(removedVer.path, `Remove version ${removedIdx + 1} of ${norm.id}`);
+        }
+        await saveManifestToGitHub();
+        showToast("Версия удалена");
+      } catch (err) {
+        console.error(err);
+        state.cards[idx] = prevCard;
+        previewVerIndex = removedIdx;
+        localStorage.setItem("ef_cached_state", JSON.stringify(state));
+        renderViewerVersions(prevCard);
+        render();
+        setSyncState("error", "ERROR");
+        showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
+      }
+    });
+
     document.getElementById("versionInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length || !activeCardId || !isEditMode) return;
@@ -1874,6 +2130,26 @@
       });
     }
 
+    // Тактильная «тишина» для нижнего дока при скролле
+    const bottomDock = document.getElementById("bottomDock");
+    let quietTimer = null;
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      if (y > 80 && y >= lastScrollY) {
+        bottomDock.classList.add("quiet");
+      } else {
+        bottomDock.classList.remove("quiet");
+      }
+      lastScrollY = y;
+
+      clearTimeout(quietTimer);
+      quietTimer = setTimeout(() => {
+        bottomDock.classList.remove("quiet");
+      }, 900);
+    }, { passive: true });
+
     const backdrop = document.getElementById("backdrop");
     const posSheet = document.getElementById("posSheet");
     const profileSheet = document.getElementById("profileSheet");
@@ -2004,8 +2280,8 @@
       }
     });
 
-    document.getElementById("viewer").addEventListener("click", (e) => {
-      if (e.target === viewer || e.target.closest("#viewerCard")) {
+    viewer.addEventListener("click", (e) => {
+      if (e.target === viewer) {
         viewer.classList.remove("open");
       }
     });
