@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#141815" />
+  <meta name="theme-color" content="#121613" />
   <title>ILNURKHAN — Arsenal Squad | eFootball</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #141815;
-      --surface: #1b201c;
-      --surface-elevated: #242b25;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --bg: #121613;
+      --surface: rgba(27, 33, 28, 0.78);
+      --surface-elevated: rgba(38, 46, 39, 0.84);
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 25, 21, 0.66) 100%);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f4f6f4;
-      --text-muted: #8c968e;
+      --text-muted: #939e95;
       --lime: #72e622;
       --lime-press: #5ec816;
       --lime-text: #0b1406;
-      --lime-soft: rgba(114, 230, 34, 0.14);
+      --lime-soft: rgba(114, 230, 34, 0.16);
       --danger: #ef4444;
       --cols: 3;
       --grid-gap: 8px;
@@ -40,6 +41,10 @@
 
     html, body {
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(114, 230, 34, 0.07), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(239, 1, 7, 0.09), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(114, 230, 34, 0.04), transparent 50%);
       color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
@@ -51,7 +56,7 @@
       position: relative;
       max-width: 560px;
       margin: 0 auto;
-      background: var(--bg);
+      background: transparent;
     }
 
     .banner-box {
@@ -60,7 +65,7 @@
       width: 100%;
       overflow: hidden;
       background:
-        radial-gradient(circle at 82% 28%, rgba(239, 1, 7, 0.55), transparent 52%),
+        radial-gradient(circle at 82% 28%, rgba(239, 1, 7, 0.58), transparent 52%),
         linear-gradient(135deg, #5c0d11 0%, #9b1117 46%, #19201a 100%);
     }
 
@@ -79,7 +84,7 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(to bottom, rgba(20, 24, 21, 0.12) 0%, rgba(20, 24, 21, 0.88) 100%);
+      background: linear-gradient(to bottom, rgba(18, 22, 19, 0.14) 0%, rgba(18, 22, 19, 0.9) 100%);
       pointer-events: none;
     }
 
@@ -90,7 +95,7 @@
       width: 54px;
       height: 62px;
       object-fit: contain;
-      opacity: 0.32;
+      opacity: 0.34;
       z-index: 3;
       pointer-events: none;
     }
@@ -103,10 +108,11 @@
       height: 28px;
       padding: 0 11px;
       border-radius: 999px;
-      background: rgba(20, 24, 21, 0.82);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
       border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: var(--text);
       font-size: 10.5px;
       font-weight: 800;
@@ -226,8 +232,11 @@
       margin: 0 14px 12px;
       padding: 6px 12px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(239, 1, 7, 0.16) 0%, rgba(27, 32, 28, 0.92) 100%);
-      border: 1px solid rgba(239, 1, 7, 0.28);
+      background: linear-gradient(90deg, rgba(239, 1, 7, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       font-size: 11.5px;
       font-weight: 600;
       color: #e5e9e6;
@@ -243,8 +252,11 @@
     .total-pill {
       padding: 5px 10px;
       border-radius: 10px;
-      background: var(--surface);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       text-align: right;
       margin-bottom: 2px;
       flex-shrink: 0;
@@ -265,16 +277,17 @@
       font-weight: 700;
     }
 
-    /* Липкая лента позиций */
+    /* Стеклянная липкая лента позиций */
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(20, 24, 21, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(18, 22, 19, 0.72);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
       padding: 8px 14px;
     }
 
@@ -296,8 +309,11 @@
       height: 30px;
       padding: 0 11px;
       border-radius: 9px;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 700;
@@ -363,7 +379,8 @@
       position: relative;
       border-radius: var(--card-radius);
       overflow: hidden;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       cursor: pointer;
       touch-action: pan-y;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -432,13 +449,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(24, 30, 26, 0.62) 100%);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(20, 26, 22, 0.62) 100%);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.48),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        0 10px 28px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       padding: 4px 6px 4px 13px;
     }
@@ -446,7 +463,7 @@
     .cols-dock-label {
       font-size: 11px;
       font-weight: 700;
-      color: rgba(244, 246, 244, 0.72);
+      color: rgba(244, 246, 244, 0.76);
       letter-spacing: 0.02em;
     }
 
@@ -460,9 +477,9 @@
       width: 34px;
       height: 30px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       background: rgba(255, 255, 255, 0.05);
-      color: rgba(244, 246, 244, 0.78);
+      color: rgba(244, 246, 244, 0.8);
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
@@ -520,13 +537,13 @@
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
 
     .backdrop.open {
@@ -540,12 +557,15 @@
       right: 0;
       bottom: 0;
       z-index: 70;
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(34, 42, 36, 0.88) 0%, rgba(20, 25, 21, 0.94) 100%);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
       border-top: 1px solid var(--border-strong);
+      box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       border-radius: 20px 20px 0 0;
       padding: 10px 16px calc(22px + var(--safe-bottom));
       transform: translateY(100%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       max-width: 560px;
       margin: 0 auto;
     }
@@ -558,7 +578,7 @@
       width: 36px;
       height: 4px;
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       margin: 0 auto 14px;
     }
 
@@ -581,8 +601,9 @@
       height: 44px;
       padding: 0 12px;
       border-radius: 10px;
-      background: var(--surface-elevated);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 600;
@@ -597,13 +618,14 @@
       color: var(--lime);
     }
 
+    /* Просмотр карточки с лёгкой анимацией зума и появления */
     .viewer {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(12, 15, 13, 0.95);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(10, 13, 11, 0.82);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -611,7 +633,7 @@
       padding: calc(20px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease, backdrop-filter 0.22s ease;
     }
 
     .viewer.open {
@@ -624,11 +646,20 @@
       max-height: 70dvh;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88), 0 0 32px rgba(114, 230, 34, 0.08);
       margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
+      opacity: 0;
+      transform: scale(0.92) translateY(8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .viewer.open .viewer-card {
+      opacity: 1;
+      transform: scale(1) translateY(0);
     }
 
     .viewer-card img {
@@ -644,6 +675,14 @@
       display: flex;
       gap: 10px;
       width: min(76vw, 320px);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.04s, opacity 0.2s ease 0.04s;
+    }
+
+    .viewer.open .viewer-actions {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .v-btn {
@@ -651,7 +690,9 @@
       height: 44px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text);
       font-size: 13px;
       font-weight: 700;
@@ -661,7 +702,7 @@
     .v-btn.danger {
       color: var(--danger);
       border-color: rgba(239, 68, 68, 0.28);
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(239, 68, 68, 0.12);
     }
 
     .form-col {
@@ -676,7 +717,7 @@
       padding: 0 12px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: rgba(12, 16, 13, 0.72);
       color: var(--text);
       font-size: 12.5px;
       outline: none;
@@ -706,7 +747,7 @@
       height: 44px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 700;
@@ -716,7 +757,7 @@
     .sync-repo-btn {
       height: 42px;
       border-radius: 10px;
-      border: 1px solid rgba(114, 230, 34, 0.3);
+      border: 1px solid rgba(114, 230, 34, 0.32);
       background: var(--lime-soft);
       color: var(--lime);
       font-size: 12.5px;
@@ -740,8 +781,11 @@
       top: calc(14px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: var(--surface-elevated);
+      background: rgba(28, 35, 30, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: var(--text);
       font-size: 12px;
       font-weight: 700;
@@ -938,7 +982,6 @@
       text.textContent = label;
     }
 
-    // Запрос к GitHub Contents API без кэширования CDN
     async function ghApiContents(path = "", options = {}, useAuth = true) {
       const token = useAuth ? getToken() : "";
       const cleanPath = path.replace(/^\/+/, "");
@@ -1035,7 +1078,6 @@
       return manifestQueue;
     }
 
-    // Автоматический поиск файлов в папке assets/ (если шапка или аватар загружены, но не прописаны в cards.json)
     async function detectAssetsFromRepo() {
       try {
         const res = await ghApiContents(`assets?ref=${GH_BRANCH}`, {}, Boolean(getToken()));
@@ -1063,7 +1105,6 @@
       }
     }
 
-    // Подтянуть все недостающие карточки из папки cards/ репозитория
     async function syncMissingCardsFromRepo(autoSave = false) {
       try {
         const res = await ghApiContents(`cards?ref=${GH_BRANCH}`, {}, Boolean(getToken()));
@@ -1096,7 +1137,6 @@
     }
 
     async function loadCollection() {
-      // Сначала мгновенно показываем локальный кэш, если он есть
       const cached = localStorage.getItem("ef_cached_state");
       if (cached) {
         try {
@@ -1109,7 +1149,6 @@
       }
 
       try {
-        // Всегда читаем свежий cards.json через GitHub API (без задержки CDN)
         const res = await ghApiContents(`${MANIFEST_PATH}?ref=${GH_BRANCH}`, {}, Boolean(getToken()));
         if (res.ok) {
           const payload = await res.json();
@@ -1357,7 +1396,9 @@
 
       activeCardId = card.id;
       document.getElementById("viewerImg").src = cardImageSrc(card);
-      viewer.classList.add("open");
+      requestAnimationFrame(() => {
+        viewer.classList.add("open");
+      });
     });
 
     function bindSortDrag() {
