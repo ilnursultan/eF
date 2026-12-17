@@ -163,7 +163,6 @@
       min-width: 0;
     }
 
-    /* Неоново-зелёная анимационная градиентная обводка аватарки */
     .avatar-ring {
       position: relative;
       width: 72px;
@@ -296,7 +295,6 @@
       font-weight: 700;
     }
 
-    /* Кнопки позиций напрямую на общем фоне без блока/плашки */
     .pos-strip {
       padding: 4px 0 8px;
       background: transparent;
@@ -344,7 +342,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Сетка карточек */
     main {
       padding: 10px 12px calc(136px + var(--safe-bottom));
       max-width: 560px;
@@ -404,6 +401,31 @@
       pointer-events: none;
     }
 
+    /* Ненавязчивый индикатор нескольких версий в правом нижнем углу */
+    .ver-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: rgba(14, 18, 15, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(244, 246, 244, 0.94);
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
     .card.dragging-source {
       opacity: 0.22;
       transform: scale(0.94);
@@ -439,7 +461,6 @@
       line-height: 1.55;
     }
 
-    /* Нижняя панель: стеклянный переключатель 3/4/5/6 и салатовая кнопка добавления */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -632,14 +653,14 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(10, 13, 11, 0.82);
+      background: rgba(10, 13, 11, 0.84);
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: calc(20px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+      padding: calc(16px + var(--safe-top)) 16px calc(20px + var(--safe-bottom));
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, backdrop-filter 0.22s ease;
@@ -651,13 +672,13 @@
     }
 
     .viewer-card {
-      width: min(76vw, 320px);
-      max-height: 70dvh;
+      width: min(72vw, 290px);
+      max-height: 54dvh;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88), 0 0 32px rgba(114, 230, 34, 0.08);
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -674,16 +695,122 @@
     .viewer-card img {
       width: 100%;
       height: auto;
-      max-height: 70dvh;
+      max-height: 54dvh;
       object-fit: contain;
       display: block;
       border-radius: 14px;
     }
 
+    .versions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-width: 360px;
+      margin-bottom: 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: transform 0.22s ease 0.03s, opacity 0.2s ease 0.03s;
+    }
+
+    .versions-bar.hidden {
+      display: none;
+    }
+
+    .viewer.open .versions-bar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ver-thumb {
+      position: relative;
+      width: 44px;
+      height: 60px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .ver-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ver-thumb.previewing {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 2px rgba(114, 230, 34, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .ver-main-dot {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 6px rgba(114, 230, 34, 0.9);
+      display: none;
+    }
+
+    .ver-thumb.is-main .ver-main-dot {
+      display: block;
+    }
+
+    .viewer-edit-bar {
+      display: none;
+      gap: 8px;
+      width: min(82vw, 340px);
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: transform 0.22s ease 0.04s, opacity 0.2s ease 0.04s;
+    }
+
+    .viewer.open .viewer-edit-bar.visible {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .v-btn-sm {
+      flex: 1;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid rgba(114, 230, 34, 0.34);
+      background: var(--lime-soft);
+      color: var(--lime);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .v-btn-sm.set-main {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .v-btn-sm.set-main.active-main {
+      border-color: var(--lime);
+      background: var(--lime);
+      color: var(--lime-text);
+    }
+
     .viewer-actions {
       display: flex;
       gap: 10px;
-      width: min(76vw, 320px);
+      width: min(82vw, 340px);
       opacity: 0;
       transform: translateY(8px);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.04s, opacity 0.2s ease 0.04s;
@@ -696,7 +823,7 @@
 
     .v-btn {
       flex: 1;
-      height: 44px;
+      height: 42px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
       background: rgba(255, 255, 255, 0.08);
@@ -882,6 +1009,7 @@
   </div>
 
   <input class="visually-hidden-input" type="file" id="fileInput" accept="image/*" multiple />
+  <input class="visually-hidden-input" type="file" id="versionInput" accept="image/*" />
   <input class="visually-hidden-input" type="file" id="avatarInput" accept="image/*" />
   <input class="visually-hidden-input" type="file" id="bannerInput" accept="image/*" />
 
@@ -918,6 +1046,14 @@
     <div class="viewer-card" id="viewerCard">
       <img id="viewerImg" src="" alt="" />
     </div>
+
+    <div class="versions-bar hidden" id="versionsBar"></div>
+
+    <div class="viewer-edit-bar" id="viewerEditBar">
+      <label class="v-btn-sm" for="versionInput">+ Версия</label>
+      <button class="v-btn-sm set-main" id="setMainVerBtn" type="button">На сайт</button>
+    </div>
+
     <div class="viewer-actions" id="viewerActions">
       <button class="v-btn" id="moveBtn" type="button">Позиция</button>
       <button class="v-btn danger" id="deleteBtn" type="button">Удалить</button>
@@ -959,8 +1095,45 @@
     let activeFilter = "all";
     let pendingPosition = null;
     let activeCardId = null;
+    let previewVerIndex = 0;
     let sheetMode = "add";
     let isDraggingCard = false;
+
+    function normalizeCard(card) {
+      const versions = Array.isArray(card.versions) && card.versions.length > 0
+        ? card.versions
+        : [{ path: card.path, previewDataUrl: card.previewDataUrl || "" }];
+
+      let mainIdx = Number.isInteger(card.mainIndex) ? card.mainIndex : 0;
+      if (card.path && versions[mainIdx] && versions[mainIdx].path !== card.path) {
+        const foundIdx = versions.findIndex((v) => v.path === card.path);
+        if (foundIdx >= 0) mainIdx = foundIdx;
+      }
+      if (mainIdx < 0 || mainIdx >= versions.length) mainIdx = 0;
+
+      const mainVer = versions[mainIdx];
+      return {
+        id: card.id,
+        pos: card.pos,
+        path: mainVer.path,
+        previewDataUrl: mainVer.previewDataUrl || card.previewDataUrl || "",
+        mainIndex: mainIdx,
+        versions: versions.map((v) => ({
+          path: v.path,
+          ...(v.previewDataUrl ? { previewDataUrl: v.previewDataUrl } : {})
+        }))
+      };
+    }
+
+    function versionSrc(verObj) {
+      if (verObj.previewDataUrl) return verObj.previewDataUrl;
+      return rawUrl(verObj.path);
+    }
+
+    function getActiveCardImageSrc(card) {
+      const norm = normalizeCard(card);
+      return versionSrc(norm.versions[norm.mainIndex]);
+    }
 
     function getToken() {
       return isEditMode ? storedToken.trim() : "";
@@ -1067,7 +1240,16 @@
             avatarVer: state.avatarVer || 1,
             banner: state.banner,
             bannerVer: state.bannerVer || 1,
-            cards: state.cards.map(({ id, pos, path }) => ({ id, pos, path }))
+            cards: state.cards.map((rawCard) => {
+              const c = normalizeCard(rawCard);
+              return {
+                id: c.id,
+                pos: c.pos,
+                path: c.versions[c.mainIndex].path,
+                mainIndex: c.mainIndex,
+                versions: c.versions.map((v) => ({ path: v.path }))
+              };
+            })
           };
           const jsonStr = JSON.stringify(cleanState, null, 2);
           await uploadFileToGitHub(MANIFEST_PATH, utf8ToBase64(jsonStr), "Update collection");
@@ -1116,17 +1298,23 @@
         const files = await res.json();
         if (!Array.isArray(files)) return 0;
 
-        const existingPaths = new Set(state.cards.map((c) => c.path));
-        let added = 0;
+        const knownPaths = new Set();
+        for (const c of state.cards) {
+          const norm = normalizeCard(c);
+          norm.versions.forEach((v) => knownPaths.add(v.path));
+        }
 
+        let added = 0;
         for (const f of files) {
-          if (f.type === "file" && /\.(webp|jpg|jpeg|png)$/i.test(f.name) && !existingPaths.has(f.path)) {
+          if (f.type === "file" && /\.(webp|jpg|jpeg|png)$/i.test(f.name) && !knownPaths.has(f.path)) {
             const id = f.name.replace(/\.[^.]+$/, "");
-            state.cards.push({
+            state.cards.push(normalizeCard({
               id,
               pos: "cmf",
-              path: f.path
-            });
+              path: f.path,
+              mainIndex: 0,
+              versions: [{ path: f.path }]
+            }));
             added++;
           }
         }
@@ -1144,7 +1332,14 @@
       const cached = localStorage.getItem("ef_cached_state");
       if (cached) {
         try {
-          state = JSON.parse(cached);
+          const parsed = JSON.parse(cached);
+          state = {
+            avatar: parsed.avatar || "",
+            avatarVer: parsed.avatarVer || 1,
+            banner: parsed.banner || "",
+            bannerVer: parsed.bannerVer || 1,
+            cards: Array.isArray(parsed.cards) ? parsed.cards.map(normalizeCard) : []
+          };
           applyGridColumns(gridCols, false);
           updateEditModeUI();
           renderProfileMedia();
@@ -1162,7 +1357,7 @@
             avatarVer: data.avatarVer || 1,
             banner: data.banner || "",
             bannerVer: data.bannerVer || 1,
-            cards: Array.isArray(data.cards) ? data.cards : []
+            cards: Array.isArray(data.cards) ? data.cards.map(normalizeCard) : []
           };
         }
 
@@ -1207,6 +1402,7 @@
       document.getElementById("addBtn").classList.toggle("hidden", !isEditMode);
       document.getElementById("profileMenuBtn").classList.toggle("visible", isEditMode);
       document.getElementById("viewerActions").style.display = isEditMode ? "flex" : "none";
+      document.getElementById("viewerEditBar").classList.toggle("visible", isEditMode);
       if (isEditMode) {
         setSyncState(storedToken.trim() ? "" : "error", storedToken.trim() ? "EDIT" : "NO TOKEN");
       }
@@ -1342,11 +1538,6 @@
       tabsEl.innerHTML = allBtn + posBtns;
     }
 
-    function cardImageSrc(card) {
-      if (card.previewDataUrl) return card.previewDataUrl;
-      return rawUrl(card.path);
-    }
-
     function render() {
       document.getElementById("totalCount").textContent = state.cards.length;
       renderTabs();
@@ -1375,11 +1566,16 @@
               <span class="section-num">${group.length}</span>
             </div>
             <div class="grid" data-pos="${pos.id}">
-              ${group.map((card) => `
-                <div class="card" data-id="${card.id}" data-pos="${pos.id}">
-                  <img src="${cardImageSrc(card)}" loading="lazy" alt="" />
-                </div>
-              `).join("")}
+              ${group.map((rawCard) => {
+                const norm = normalizeCard(rawCard);
+                const verCount = norm.versions.length;
+                return `
+                  <div class="card" data-id="${norm.id}" data-pos="${norm.pos}">
+                    <img src="${getActiveCardImageSrc(norm)}" loading="lazy" alt="" />
+                    ${verCount > 1 ? `<span class="ver-badge">${verCount}</span>` : ""}
+                  </div>
+                `;
+              }).join("")}
             </div>
           </section>
         `;
@@ -1390,19 +1586,120 @@
       }
     }
 
+    function renderViewerVersions(card) {
+      const norm = normalizeCard(card);
+      const bar = document.getElementById("versionsBar");
+      const setMainBtn = document.getElementById("setMainVerBtn");
+
+      if (previewVerIndex < 0 || previewVerIndex >= norm.versions.length) {
+        previewVerIndex = norm.mainIndex;
+      }
+
+      document.getElementById("viewerImg").src = versionSrc(norm.versions[previewVerIndex]);
+
+      const showBar = norm.versions.length > 1 || isEditMode;
+      bar.classList.toggle("hidden", !showBar);
+
+      if (showBar) {
+        bar.innerHTML = norm.versions.map((ver, idx) => {
+          const isPreview = idx === previewVerIndex;
+          const isMain = idx === norm.mainIndex;
+          return `
+            <div class="ver-thumb ${isPreview ? "previewing" : ""} ${isMain ? "is-main" : ""}" data-ver-idx="${idx}" title="Версия ${idx + 1}">
+              <img src="${versionSrc(ver)}" alt="" />
+              <span class="ver-main-dot"></span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const isCurrentMain = previewVerIndex === norm.mainIndex;
+      setMainBtn.classList.toggle("active-main", isCurrentMain);
+      setMainBtn.textContent = isCurrentMain ? "На сайте ✓" : "На сайт";
+    }
+
+    function openCardViewer(cardId) {
+      const idx = state.cards.findIndex((c) => c.id === cardId);
+      if (idx === -1) return;
+      state.cards[idx] = normalizeCard(state.cards[idx]);
+      const card = state.cards[idx];
+
+      activeCardId = card.id;
+      previewVerIndex = card.mainIndex;
+      renderViewerVersions(card);
+
+      requestAnimationFrame(() => {
+        viewer.classList.add("open");
+      });
+    }
+
     document.getElementById("content").addEventListener("click", (e) => {
       if (isDraggingCard) return;
       const cardEl = e.target.closest(".card");
       if (!cardEl) return;
+      openCardViewer(cardEl.dataset.id);
+    });
 
-      const card = state.cards.find((c) => c.id === cardEl.dataset.id);
+    document.getElementById("versionsBar").addEventListener("click", (e) => {
+      const thumb = e.target.closest(".ver-thumb");
+      if (!thumb || !activeCardId) return;
+      const card = state.cards.find((c) => c.id === activeCardId);
       if (!card) return;
 
-      activeCardId = card.id;
-      document.getElementById("viewerImg").src = cardImageSrc(card);
-      requestAnimationFrame(() => {
-        viewer.classList.add("open");
-      });
+      previewVerIndex = Number(thumb.dataset.verIdx);
+      renderViewerVersions(card);
+    });
+
+    document.getElementById("setMainVerBtn").addEventListener("click", async () => {
+      if (!activeCardId || !isEditMode) return;
+      const idx = state.cards.findIndex((c) => c.id === activeCardId);
+      if (idx === -1) return;
+
+      const norm = normalizeCard(state.cards[idx]);
+      if (previewVerIndex < 0 || previewVerIndex >= norm.versions.length) return;
+
+      norm.mainIndex = previewVerIndex;
+      norm.path = norm.versions[previewVerIndex].path;
+      norm.previewDataUrl = norm.versions[previewVerIndex].previewDataUrl || "";
+      state.cards[idx] = norm;
+
+      localStorage.setItem("ef_cached_state", JSON.stringify(state));
+      renderViewerVersions(norm);
+      render();
+      await saveManifestToGitHub();
+      showToast(`Версия ${previewVerIndex + 1} выбрана для сайта`);
+    });
+
+    document.getElementById("versionInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeCardId || !isEditMode) return;
+      const cardIdx = state.cards.findIndex((c) => c.id === activeCardId);
+      if (cardIdx === -1) return;
+
+      setSyncState("syncing", "VER...");
+      try {
+        const { dataUrl, base64, ext } = await processImagePreserveRatio(file, 520, 0.88);
+        const norm = normalizeCard(state.cards[cardIdx]);
+        const verNum = norm.versions.length + 1;
+        const path = `cards/${norm.id}_v${verNum}_${Date.now().toString(36)}.${ext}`;
+
+        await uploadFileToGitHub(path, base64, `Add version ${verNum} for ${norm.id}`);
+        norm.versions.push({ path, previewDataUrl: dataUrl });
+        const newVerIdx = norm.versions.length - 1;
+        state.cards[cardIdx] = norm;
+
+        previewVerIndex = newVerIdx;
+        localStorage.setItem("ef_cached_state", JSON.stringify(state));
+        renderViewerVersions(norm);
+        render();
+        await saveManifestToGitHub();
+        showToast(`Добавлена версия #${verNum}`);
+      } catch (err) {
+        console.error(err);
+        setSyncState("error", "ERROR");
+        showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
+      }
+      e.target.value = "";
     });
 
     function bindSortDrag() {
@@ -1670,12 +1967,14 @@
           const path = `cards/${id}.${ext}`;
 
           await uploadFileToGitHub(path, base64, `Add card ${id}`);
-          state.cards.push({
+          state.cards.push(normalizeCard({
             id,
             pos: pendingPosition,
             path,
-            previewDataUrl: dataUrl
-          });
+            previewDataUrl: dataUrl,
+            mainIndex: 0,
+            versions: [{ path, previewDataUrl: dataUrl }]
+          }));
           uploadedCount++;
           localStorage.setItem("ef_cached_state", JSON.stringify(state));
           render();
@@ -1708,7 +2007,7 @@
 
     document.getElementById("deleteBtn").addEventListener("click", async () => {
       if (!activeCardId || !isEditMode) return;
-      const card = state.cards.find((c) => c.id === activeCardId);
+      const card = normalizeCard(state.cards.find((c) => c.id === activeCardId) || {});
       const prevCards = [...state.cards];
 
       state.cards = state.cards.filter((c) => c.id !== activeCardId);
@@ -1719,7 +2018,11 @@
 
       try {
         setSyncState("syncing", "DEL...");
-        if (card && card.path) {
+        if (Array.isArray(card.versions)) {
+          for (const v of card.versions) {
+            if (v.path) await deleteFileFromGitHub(v.path, `Remove card ${card.id}`);
+          }
+        } else if (card.path) {
           await deleteFileFromGitHub(card.path, `Remove card ${card.id}`);
         }
         await saveManifestToGitHub();
