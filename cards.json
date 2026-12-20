@@ -362,16 +362,13 @@
       "id": "1797453604001_0_76rg",
       "pos": "cmf",
       "path": "cards/1797453604001_0_76rg_v4_mxw9x5iy_0.webp",
-      "mainIndex": 3,
+      "mainIndex": 2,
       "versions": [
         {
           "path": "cards/1797453604001_0_76rg.webp"
         },
         {
           "path": "cards/1797453604001_0_76rg_v2_mxrq7ix8_0.webp"
-        },
-        {
-          "path": "cards/1797453604001_0_76rg_v3_mxrq7lc7_1.webp"
         },
         {
           "path": "cards/1797453604001_0_76rg_v4_mxw9x5iy_0.webp"
