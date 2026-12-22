@@ -36,17 +36,6 @@
       ]
     },
     {
-      "id": "1797453433190_0_nza7",
-      "pos": "gk",
-      "path": "cards/1797453433190_0_nza7.webp",
-      "mainIndex": 0,
-      "versions": [
-        {
-          "path": "cards/1797453433190_0_nza7.webp"
-        }
-      ]
-    },
-    {
       "id": "1797453435956_1_bpjg",
       "pos": "gk",
       "path": "cards/1797453435956_1_bpjg.webp",
@@ -54,6 +43,17 @@
       "versions": [
         {
           "path": "cards/1797453435956_1_bpjg.webp"
+        }
+      ]
+    },
+    {
+      "id": "1797453433190_0_nza7",
+      "pos": "gk",
+      "path": "cards/1797453433190_0_nza7.webp",
+      "mainIndex": 0,
+      "versions": [
+        {
+          "path": "cards/1797453433190_0_nza7.webp"
         }
       ]
     },
