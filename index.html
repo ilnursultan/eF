@@ -32,6 +32,11 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --max-width: 1120px;
+      --px: 0px;
+      --py: 0px;
+      --amb-r: 201;
+      --amb-g: 28;
+      --amb-b: 36;
     }
 
     @property --grad-angle {
@@ -51,18 +56,34 @@
 
     html, body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 95% 58% at 14% 12%, rgba(185, 24, 34, 0.34) 0%, transparent 64%),
-        radial-gradient(ellipse 85% 55% at 88% 24%, rgba(214, 162, 68, 0.22) 0%, transparent 66%),
-        radial-gradient(ellipse 100% 65% at 72% 88%, rgba(24, 92, 68, 0.34) 0%, transparent 68%),
-        radial-gradient(ellipse 90% 60% at 24% 86%, rgba(132, 18, 28, 0.24) 0%, transparent 65%),
-        radial-gradient(circle at 52% 48%, rgba(28, 36, 31, 0.65) 0%, rgba(9, 12, 10, 0.96) 100%);
-      background-attachment: fixed;
       color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       min-height: 100dvh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: -6%;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 95% 58% at 14% 12%, rgba(185, 24, 34, 0.36) 0%, transparent 64%),
+        radial-gradient(ellipse 85% 55% at 88% 24%, rgba(214, 162, 68, 0.23) 0%, transparent 66%),
+        radial-gradient(ellipse 100% 65% at 72% 88%, rgba(24, 92, 68, 0.36) 0%, transparent 68%),
+        radial-gradient(ellipse 90% 60% at 24% 86%, rgba(132, 18, 28, 0.25) 0%, transparent 65%),
+        radial-gradient(circle at 52% 48%, rgba(28, 36, 31, 0.65) 0%, rgba(9, 12, 10, 0.96) 100%);
+      transform: translate3d(var(--px), var(--py), 0);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: ambientBreath 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientBreath {
+      0% { filter: hue-rotate(0deg) saturate(1); }
+      50% { filter: hue-rotate(8deg) saturate(1.12); }
+      100% { filter: hue-rotate(-6deg) saturate(1.06); }
     }
 
     body::before {
@@ -267,14 +288,18 @@
     }
 
     .user-name {
+      position: relative;
       font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 28px;
       font-weight: 900;
       line-height: 0.95;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.025em;
       text-transform: uppercase;
-      color: #ffffff;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+      background: linear-gradient(180deg, #ffffff 0%, #dce3de 58%, #9aa69e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72));
     }
 
     .user-sub {
@@ -285,6 +310,8 @@
     }
 
     .squad-tag {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -292,11 +319,26 @@
       padding: 6px 13px;
       border-radius: 10px;
       background: linear-gradient(90deg, rgba(239, 1, 7, 0.18) 0%, rgba(229, 184, 92, 0.08) 55%, rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       font-size: 11.5px;
       font-weight: 600;
       color: #eef2ef;
+    }
+
+    .squad-tag::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+      transform: translateX(-140%);
+      animation: metalSweep 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes metalSweep {
+      0%, 78% { transform: translateX(-140%); }
+      95%, 100% { transform: translateX(140%); }
     }
 
     @media (min-width: 768px) {
@@ -313,14 +355,16 @@
     }
 
     .total-pill {
+      position: relative;
+      overflow: hidden;
       min-width: 60px;
       padding: 6px 13px;
       border-radius: 10px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(229, 184, 92, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(229, 184, 92, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 18px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -456,22 +500,47 @@
     .card {
       position: relative;
       border-radius: var(--card-radius);
+      overflow: visible;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-y;
+      transition: transform 0.16s ease;
+    }
+
+    .card.has-stack::before {
+      content: "";
+      position: absolute;
+      inset: 3px -3px -4px 3px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(155deg, rgba(229, 184, 92, 0.24), rgba(114, 230, 34, 0.14));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: -1;
+      pointer-events: none;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .card-frame {
+      position: relative;
+      border-radius: var(--card-radius);
       overflow: hidden;
       background: rgba(255, 255, 255, 0.025);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-      cursor: pointer;
-      touch-action: pan-y;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: box-shadow 0.16s ease;
     }
 
     @media (hover: hover) {
       .card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(229, 184, 92, 0.42);
+        transform: translateY(-3px);
+      }
+      .card:hover .card-frame {
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(229, 184, 92, 0.44);
+      }
+      .card.has-stack:hover::before {
+        transform: translate(2px, 2px);
       }
     }
 
-    .card img {
+    .card-frame img {
       width: 100%;
       height: auto;
       display: block;
@@ -506,9 +575,8 @@
       transform: scale(0.94);
     }
 
-    .card.drop-target {
+    .card.drop-target .card-frame {
       box-shadow: 0 0 0 2px var(--lime);
-      transform: scale(1.03);
     }
 
     .drag-ghost {
@@ -708,16 +776,16 @@
       left: 50%;
       top: 50%;
       z-index: 76;
-      width: min(92vw, 390px);
+      width: min(92vw, 400px);
       transform: translate(-50%, -46%) scale(0.96);
       background:
-        radial-gradient(circle at 15% 10%, rgba(185, 24, 34, 0.26), transparent 55%),
-        radial-gradient(circle at 90% 85%, rgba(114, 230, 34, 0.16), transparent 55%),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(14, 18, 15, 0.88) 100%);
+        radial-gradient(circle at 15% 10%, rgba(185, 24, 34, 0.28), transparent 55%),
+        radial-gradient(circle at 90% 85%, rgba(114, 230, 34, 0.18), transparent 55%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(14, 18, 15, 0.89) 100%);
       backdrop-filter: blur(28px) saturate(175%);
       -webkit-backdrop-filter: blur(28px) saturate(170%);
       border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       border-radius: 22px;
       padding: 18px 16px 16px;
       opacity: 0;
@@ -735,7 +803,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .stats-title {
@@ -746,15 +814,27 @@
       text-transform: uppercase;
     }
 
+    .stats-close-x {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
     .stats-summary {
-      display: flex;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
       margin-bottom: 12px;
     }
 
     .stats-chip {
-      flex: 1;
-      padding: 10px 12px;
+      padding: 9px 8px;
       border-radius: 13px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.11);
@@ -763,38 +843,64 @@
 
     .stats-chip strong {
       display: block;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 900;
       color: var(--lime);
       font-variant-numeric: tabular-nums;
     }
 
     .stats-chip span {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .stats-rows {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       margin-bottom: 14px;
     }
 
     .stats-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 62px 1fr 28px;
       align-items: center;
-      justify-content: space-between;
-      padding: 9px 11px;
-      border-radius: 11px;
-      background: rgba(10, 13, 11, 0.52);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(12, 15, 13, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 12px;
       font-weight: 700;
     }
 
-    .stats-row b {
+    .stats-row.is-top {
+      border-color: rgba(114, 230, 34, 0.42);
+    }
+
+    .stats-short {
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .stats-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .stats-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c91c24 0%, #e5b85c 62%, #72e622 100%);
+      box-shadow: 0 0 10px rgba(114, 230, 34, 0.25);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stats-val {
+      text-align: right;
       color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
@@ -844,15 +950,16 @@
       inset: 0;
       z-index: 80;
       background:
-        radial-gradient(ellipse 90% 55% at 18% 15%, rgba(185, 24, 34, 0.26), transparent 65%),
-        radial-gradient(ellipse 85% 55% at 86% 85%, rgba(214, 162, 68, 0.18), transparent 65%),
+        radial-gradient(ellipse 85% 58% at 50% 44%, rgba(var(--amb-r), var(--amb-g), var(--amb-b), 0.34), transparent 68%),
+        radial-gradient(ellipse 90% 55% at 16% 14%, rgba(185, 24, 34, 0.22), transparent 65%),
+        radial-gradient(ellipse 85% 55% at 88% 86%, rgba(214, 162, 68, 0.16), transparent 65%),
         rgba(7, 9, 8, 0.94);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       perspective: 950px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.26s ease, background 0.55s ease;
     }
 
     .viewer.open {
@@ -860,31 +967,30 @@
       pointer-events: auto;
     }
 
-.viewer-card {
-  position: fixed;
-  left: 50%;
-  top: calc(43dvh + var(--safe-top) * 0.15);
-  width: min(84vw, 340px);
-  height: min(54dvh, 440px);
-  border-radius: 14px;
-  overflow: hidden;
-  background: transparent;
-  border: none;
-  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  touch-action: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.95);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
+    .viewer-card {
+      position: fixed;
+      left: 50%;
+      top: calc(43dvh + var(--safe-top) * 0.15);
+      width: min(84vw, 340px);
+      height: min(54dvh, 440px);
+      overflow: visible;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      touch-action: none;
+      opacity: 0;
+      transform: translate(-50%, -46%) scale(0.92);
+      transition: transform 0.34s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.22s ease;
+    }
 
-.viewer.open .viewer-card {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
+    .viewer.open .viewer-card {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
 
     .viewer-card.tilting {
       transition: none;
@@ -899,6 +1005,7 @@
       display: block;
       border-radius: 14px;
       pointer-events: none;
+      filter: drop-shadow(0 26px 56px rgba(0, 0, 0, 0.92));
       transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -914,30 +1021,39 @@
       border-radius: 14px;
       opacity: 0;
       transition: opacity 0.18s ease;
-      background: radial-gradient(
-        circle at var(--gx, 50%) var(--gy, 20%),
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0) 56%
-      );
+      background:
+        radial-gradient(
+          circle at var(--gx, 50%) var(--gy, 20%),
+          rgba(255, 255, 255, 0.2) 0%,
+          rgba(255, 255, 255, 0) 56%
+        ),
+        linear-gradient(
+          calc(115deg + var(--foil-shift, 0deg)),
+          rgba(239, 1, 7, 0) 26%,
+          rgba(229, 184, 92, 0.16) 44%,
+          rgba(114, 230, 34, 0.14) 56%,
+          rgba(13, 227, 172, 0) 74%
+        );
+      mix-blend-mode: screen;
     }
 
     .viewer-card.tilting .card-glare {
       opacity: 1;
     }
 
-.viewer-bottom {
-  position: fixed;
-  left: 50%;
-  top: calc(43dvh + var(--safe-top) * 0.15 + min(54dvh, 440px) / 2 + 14px);
-  transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 440px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  z-index: 82;
-}
+    .viewer-bottom {
+      position: fixed;
+      left: 50%;
+      top: calc(43dvh + var(--safe-top) * 0.15 + min(54dvh, 440px) / 2 + 14px);
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 82;
+    }
 
     .versions-bar {
       display: flex;
@@ -1169,6 +1285,8 @@
   </style>
 </head>
 <body>
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+
   <div class="wrapper">
     <section class="profile-hero">
       <div class="banner-box">
@@ -1247,6 +1365,7 @@
   <div class="stats-modal" id="statsModal" role="dialog" aria-modal="true" aria-label="Статистика состава">
     <div class="stats-head">
       <div class="stats-title">Состав Arsenal</div>
+      <button class="stats-close-x" id="statsCloseX" type="button" aria-label="Закрыть">×</button>
     </div>
     <div class="stats-summary">
       <div class="stats-chip">
@@ -1255,7 +1374,11 @@
       </div>
       <div class="stats-chip">
         <strong id="statsVersionsTotal">0</strong>
-        <span>Всего версий</span>
+        <span>Версий</span>
+      </div>
+      <div class="stats-chip">
+        <strong id="statsMultiShare">0%</strong>
+        <span>С дублями</span>
       </div>
     </div>
     <div class="stats-rows" id="statsRows"></div>
@@ -1291,7 +1414,7 @@
 
   <div class="viewer" id="viewer">
     <div class="viewer-card" id="viewerCard">
-      <img id="viewerImg" src="" alt="" />
+      <img id="viewerImg" src="" alt="" crossorigin="anonymous" />
       <div class="card-glare" id="cardGlare"></div>
     </div>
 
@@ -1350,6 +1473,15 @@
     let sheetMode = "add";
     let isDraggingCard = false;
     let verFadeTimer = null;
+
+    if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+      document.addEventListener("pointermove", (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5) * -14;
+        const ny = (e.clientY / window.innerHeight - 0.5) * -10;
+        document.documentElement.style.setProperty("--px", `${nx.toFixed(1)}px`);
+        document.documentElement.style.setProperty("--py", `${ny.toFixed(1)}px`);
+      }, { passive: true });
+    }
 
     function normalizeCard(card) {
       const versions = Array.isArray(card.versions) && card.versions.length > 0
@@ -1822,9 +1954,11 @@
                 const norm = normalizeCard(rawCard);
                 const verCount = norm.versions.length;
                 return `
-                  <div class="card" data-id="${norm.id}" data-pos="${norm.pos}">
-                    <img src="${getActiveCardImageSrc(norm)}" loading="lazy" alt="" />
-                    ${verCount > 1 ? `<span class="ver-badge">${verCount}</span>` : ""}
+                  <div class="card ${verCount > 1 ? "has-stack" : ""}" data-id="${norm.id}" data-pos="${norm.pos}">
+                    <div class="card-frame">
+                      <img src="${getActiveCardImageSrc(norm)}" loading="lazy" alt="" />
+                      ${verCount > 1 ? `<span class="ver-badge">${verCount}</span>` : ""}
+                    </div>
                   </div>
                 `;
               }).join("")}
@@ -1862,18 +1996,51 @@
       }
     }
 
+    function updateViewerAmbilight(imgEl) {
+      try {
+        if (!imgEl.complete || !imgEl.naturalWidth) return;
+        const c = document.createElement("canvas");
+        c.width = 12;
+        c.height = 12;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, 12, 12);
+        const data = ctx.getImageData(0, 0, 12, 12).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          n++;
+        }
+        if (n > 0) {
+          const viewerEl = document.getElementById("viewer");
+          viewerEl.style.setProperty("--amb-r", String(Math.round(r / n)));
+          viewerEl.style.setProperty("--amb-g", String(Math.round(g / n)));
+          viewerEl.style.setProperty("--amb-b", String(Math.round(b / n)));
+        }
+      } catch (e) {}
+    }
+
     function setViewerImageSmooth(nextSrc, immediate = false) {
       const imgEl = document.getElementById("viewerImg");
       clearTimeout(verFadeTimer);
+      const applyColor = () => updateViewerAmbilight(imgEl);
+
       if (immediate || !imgEl.src) {
         imgEl.classList.remove("switching");
+        imgEl.onload = applyColor;
         imgEl.src = nextSrc;
+        if (imgEl.complete) applyColor();
         return;
       }
       imgEl.classList.add("switching");
       verFadeTimer = setTimeout(() => {
+        imgEl.onload = applyColor;
         imgEl.src = nextSrc;
-        requestAnimationFrame(() => imgEl.classList.remove("switching"));
+        requestAnimationFrame(() => {
+          imgEl.classList.remove("switching");
+          if (imgEl.complete) applyColor();
+        });
       }, 95);
     }
 
@@ -1922,6 +2089,7 @@
       vc.style.transform = "";
       glare.style.setProperty("--gx", "50%");
       glare.style.setProperty("--gy", "20%");
+      glare.style.setProperty("--foil-shift", "0deg");
     }
 
     function openCardViewer(cardId) {
@@ -1996,10 +2164,12 @@
       const ry = (relX - 0.5) * 16;
       const rx = (0.5 - relY) * 16;
       const shiftX = Math.max(-28, Math.min(28, dx * 0.22));
+      const foilShift = (relX - 0.5) * 44;
 
       viewerCard.style.transform = `translate(calc(-50% + ${shiftX}px), -50%) scale(1) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       cardGlare.style.setProperty("--gx", `${(relX * 100).toFixed(1)}%`);
       cardGlare.style.setProperty("--gy", `${(relY * 100).toFixed(1)}%`);
+      cardGlare.style.setProperty("--foil-shift", `${foilShift.toFixed(1)}deg`);
     });
 
     function endCardGesture(e) {
@@ -2042,10 +2212,18 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!viewer.classList.contains("open")) return;
       if (e.key === "Escape") {
-        viewer.classList.remove("open");
-      } else if (e.key === "ArrowLeft") {
+        if (statsModal.classList.contains("open") || posSheet.classList.contains("open") || profileSheet.classList.contains("open")) {
+          closeAllOverlays();
+          return;
+        }
+        if (viewer.classList.contains("open")) {
+          viewer.classList.remove("open");
+          return;
+        }
+      }
+      if (!viewer.classList.contains("open")) return;
+      if (e.key === "ArrowLeft") {
         e.preventDefault();
         if (e.shiftKey || e.altKey) stepViewerVersion(-1);
         else stepViewerCard(-1);
@@ -2373,14 +2551,34 @@
     const viewer = document.getElementById("viewer");
 
     function openStatsModal() {
-      const totalCards = state.cards.length;
-      const totalVersions = state.cards.reduce((sum, c) => sum + normalizeCard(c).versions.length, 0);
+      const norms = state.cards.map(normalizeCard);
+      const totalCards = norms.length;
+      const totalVersions = norms.reduce((sum, c) => sum + c.versions.length, 0);
+      const multiCount = norms.filter((c) => c.versions.length > 1).length;
+      const multiShare = totalCards > 0 ? `${Math.round((multiCount / totalCards) * 100)}%` : "0%";
+
       document.getElementById("statsCardsTotal").textContent = String(totalCards);
       document.getElementById("statsVersionsTotal").textContent = String(totalVersions);
+      document.getElementById("statsMultiShare").textContent = multiShare;
 
-      document.getElementById("statsRows").innerHTML = POSITIONS.map((p) => {
-        const count = state.cards.filter((c) => c.pos === p.id).length;
-        return `<div class="stats-row"><span>${p.short}</span><b>${count}</b></div>`;
+      const counts = POSITIONS.map((p) => ({
+        short: p.short,
+        count: norms.filter((c) => c.pos === p.id).length
+      }));
+      const maxCount = Math.max(1, ...counts.map((x) => x.count));
+
+      document.getElementById("statsRows").innerHTML = counts.map((item) => {
+        const pct = item.count > 0 ? Math.max(8, Math.round((item.count / maxCount) * 100)) : 0;
+        const isTop = item.count > 0 && item.count === maxCount;
+        return `
+          <div class="stats-row ${isTop ? "is-top" : ""}">
+            <span class="stats-short">${item.short}</span>
+            <div class="stats-track">
+              <div class="stats-fill" style="width:${pct}%"></div>
+            </div>
+            <b class="stats-val">${item.count}</b>
+          </div>
+        `;
       }).join("");
 
       backdrop.classList.add("open");
@@ -2388,6 +2586,7 @@
     }
 
     document.getElementById("statsPillBtn").addEventListener("click", openStatsModal);
+    document.getElementById("statsCloseX").addEventListener("click", closeAllOverlays);
     document.getElementById("statsCloseBtn").addEventListener("click", closeAllOverlays);
 
     function openPosSheet(mode, currentPos = null) {
