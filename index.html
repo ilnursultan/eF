@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0e0c" />
+  <meta name="theme-color" content="#080b09" />
   <title>Состав Арсенала | eFootball</title>
   <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e0c;
-      --surface: rgba(20, 25, 22, 0.88);
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(14, 18, 15, 0.72) 100%);
-      --border: rgba(255, 255, 255, 0.1);
-      --border-strong: rgba(255, 255, 255, 0.2);
+      --bg: #080b09;
+      --surface: rgba(18, 23, 20, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f4f6f4;
-      --text-muted: #a6b2a9;
+      --text-muted: #9aa79d;
       --lime: #72e622;
       --lime-press: #5ec816;
       --lime-text: #0b1406;
-      --lime-soft: rgba(114, 230, 34, 0.16);
+      --lime-soft: rgba(114, 230, 34, 0.15);
       --gold: #e5b85c;
       --crimson: #c91c24;
       --danger: #ef4444;
@@ -32,8 +31,6 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --max-width: 1120px;
-      --px: 0px;
-      --py: 0px;
       --amb-r: 201;
       --amb-g: 28;
       --amb-b: 36;
@@ -65,25 +62,59 @@
 
     .ambient-bg {
       position: fixed;
-      inset: -6%;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 95% 58% at 14% 12%, rgba(185, 24, 34, 0.36) 0%, transparent 64%),
-        radial-gradient(ellipse 85% 55% at 88% 24%, rgba(214, 162, 68, 0.23) 0%, transparent 66%),
-        radial-gradient(ellipse 100% 65% at 72% 88%, rgba(24, 92, 68, 0.36) 0%, transparent 68%),
-        radial-gradient(ellipse 90% 60% at 24% 86%, rgba(132, 18, 28, 0.25) 0%, transparent 65%),
-        radial-gradient(circle at 52% 48%, rgba(28, 36, 31, 0.65) 0%, rgba(9, 12, 10, 0.96) 100%);
-      transform: translate3d(var(--px), var(--py), 0);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      animation: ambientBreath 22s ease-in-out infinite alternate;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0d120f 0%, #080b09 48%, #050706 100%);
     }
 
-    @keyframes ambientBreath {
-      0% { filter: hue-rotate(0deg) saturate(1); }
-      50% { filter: hue-rotate(8deg) saturate(1.12); }
-      100% { filter: hue-rotate(-6deg) saturate(1.06); }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .ambient-orb.crimson {
+      width: 68vmax;
+      height: 68vmax;
+      top: -22vmax;
+      left: -18vmax;
+      background: radial-gradient(circle, rgba(185, 24, 34, 0.28) 0%, transparent 66%);
+      animation: driftA 24s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.gold {
+      width: 58vmax;
+      height: 58vmax;
+      top: 4vmax;
+      right: -20vmax;
+      background: radial-gradient(circle, rgba(229, 184, 92, 0.16) 0%, transparent 68%);
+      animation: driftB 28s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb.emerald {
+      width: 72vmax;
+      height: 72vmax;
+      bottom: -26vmax;
+      left: 10vmax;
+      background: radial-gradient(circle, rgba(20, 96, 68, 0.22) 0%, transparent 68%);
+      animation: driftA 32s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+    }
+
+    @keyframes driftB {
+      from { transform: translate3d(0, 0, 0) scale(1.04); }
+      to   { transform: translate3d(-4vw, 4vh, 0) scale(0.96); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb, .avatar-ring, .squad-tag::after { animation: none !important; }
     }
 
     body::before {
@@ -92,9 +123,8 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.11;
-      mix-blend-mode: soft-light;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 160px 160px;
     }
 
@@ -105,11 +135,7 @@
       margin: 0 auto;
     }
 
-    .profile-hero {
-      width: 100%;
-      margin: 0 auto;
-      background: transparent;
-    }
+    .profile-hero { width: 100%; margin: 0 auto; }
 
     .banner-box {
       position: relative;
@@ -118,16 +144,13 @@
       overflow: hidden;
       border-radius: 0 0 24px 24px;
       background:
-        radial-gradient(circle at 82% 28%, rgba(239, 1, 7, 0.58), transparent 52%),
+        radial-gradient(circle at 82% 28%, rgba(239, 1, 7, 0.56), transparent 52%),
         linear-gradient(135deg, #4f0c0f 0%, #8f1015 46%, #141915 100%);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
     @media (min-width: 768px) {
-      .banner-box {
-        height: 172px;
-        border-radius: 0 0 28px 28px;
-      }
+      .banner-box { height: 176px; border-radius: 0 0 28px 28px; }
     }
 
     .banner-box img.banner-photo {
@@ -145,7 +168,7 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(to bottom, rgba(11, 14, 12, 0.04) 0%, rgba(11, 14, 12, 0.42) 100%);
+      background: linear-gradient(to bottom, rgba(8, 11, 9, 0.06) 0%, rgba(8, 11, 9, 0.48) 100%);
       pointer-events: none;
     }
 
@@ -157,11 +180,8 @@
       height: 28px;
       padding: 0 11px;
       border-radius: 999px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      background: rgba(14, 18, 15, 0.82);
       border: 1px solid var(--border-strong);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: var(--text);
       font-size: 10.5px;
       font-weight: 800;
@@ -172,9 +192,7 @@
       cursor: pointer;
     }
 
-    .sync-badge.visible {
-      display: inline-flex;
-    }
+    .sync-badge.visible { display: inline-flex; }
 
     .sync-dot {
       width: 6px;
@@ -183,22 +201,10 @@
       background: var(--lime);
       box-shadow: 0 0 8px rgba(114, 230, 34, 0.75);
     }
+    .sync-dot.syncing { background: #facc15; box-shadow: none; animation: pulse 0.8s infinite alternate; }
+    .sync-dot.error { background: var(--danger); box-shadow: none; }
 
-    .sync-dot.syncing {
-      background: #facc15;
-      box-shadow: none;
-      animation: pulse 0.8s infinite alternate;
-    }
-
-    .sync-dot.error {
-      background: var(--danger);
-      box-shadow: none;
-    }
-
-    @keyframes pulse {
-      from { opacity: 0.4; }
-      to { opacity: 1; }
-    }
+    @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
 
     .profile-row {
       position: relative;
@@ -212,9 +218,7 @@
     }
 
     @media (min-width: 768px) {
-      .profile-row {
-        padding: 0 20px 12px;
-      }
+      .profile-row { padding: 0 20px 12px; }
     }
 
     .profile-identity {
@@ -230,39 +234,16 @@
       height: 72px;
       border-radius: 50%;
       padding: 3px;
-      background: conic-gradient(
-        from var(--grad-angle),
-        #72e622,
-        #e5b85c,
-        #0de3ac,
-        #22c55e,
-        #72e622
-      );
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 22px rgba(114, 230, 34, 0.28);
+      background: conic-gradient(from var(--grad-angle), #72e622, #e5b85c, #0de3ac, #22c55e, #72e622);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.78), 0 0 20px rgba(114, 230, 34, 0.24);
       flex-shrink: 0;
       cursor: pointer;
-      animation: spinGradient 4.8s linear infinite, neonGlow 2.8s ease-in-out infinite alternate;
+      animation: spinGradient 5.5s linear infinite;
       transition: transform 0.12s ease;
     }
 
-    @keyframes spinGradient {
-      to {
-        --grad-angle: 360deg;
-      }
-    }
-
-    @keyframes neonGlow {
-      from {
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), 0 0 14px rgba(114, 230, 34, 0.2);
-      }
-      to {
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.78), 0 0 26px rgba(229, 184, 92, 0.28);
-      }
-    }
-
-    .avatar-ring:active {
-      transform: scale(0.93);
-    }
+    @keyframes spinGradient { to { --grad-angle: 360deg; } }
+    .avatar-ring:active { transform: scale(0.93); }
 
     .avatar-inner {
       width: 100%;
@@ -275,27 +256,18 @@
       justify-content: center;
     }
 
-    .avatar-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .user-meta {
-      padding-bottom: 2px;
-      min-width: 0;
-    }
+    .user-meta { padding-bottom: 2px; min-width: 0; }
 
     .user-name {
-      position: relative;
       font-family: "Barlow Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 28px;
+      font-size: 29px;
       font-weight: 900;
-      line-height: 0.95;
+      line-height: 0.94;
       letter-spacing: 0.025em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 0%, #dce3de 58%, #9aa69e 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e0e7e2 56%, #99a69d 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -318,9 +290,9 @@
       margin: 0 12px 10px;
       padding: 6px 13px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(239, 1, 7, 0.18) 0%, rgba(229, 184, 92, 0.08) 55%, rgba(255, 255, 255, 0.03) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: linear-gradient(90deg, rgba(239, 1, 7, 0.16) 0%, rgba(229, 184, 92, 0.07) 55%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
       font-size: 11.5px;
       font-weight: 600;
       color: #eef2ef;
@@ -332,39 +304,28 @@
       inset: 0;
       background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
       transform: translateX(-140%);
-      animation: metalSweep 9s ease-in-out infinite;
+      animation: metalSweep 9.5s ease-in-out infinite;
       pointer-events: none;
     }
 
     @keyframes metalSweep {
-      0%, 78% { transform: translateX(-140%); }
-      95%, 100% { transform: translateX(140%); }
+      0%, 80% { transform: translateX(-140%); }
+      96%, 100% { transform: translateX(140%); }
     }
 
     @media (min-width: 768px) {
-      .squad-tag {
-        margin: 0 20px 12px;
-      }
+      .squad-tag { margin: 0 20px 12px; }
     }
 
-    .squad-tag img {
-      width: 18px;
-      height: 21px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
+    .squad-tag img { width: 18px; height: 21px; object-fit: contain; flex-shrink: 0; }
 
     .total-pill {
-      position: relative;
-      overflow: hidden;
-      min-width: 60px;
+      min-width: 62px;
       padding: 6px 13px;
       border-radius: 10px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(229, 184, 92, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 6px 18px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(16, 20, 17, 0.85) 100%);
+      border: 1px solid rgba(229, 184, 92, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px rgba(0, 0, 0, 0.38);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -376,31 +337,11 @@
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
 
-    .total-pill:active {
-      transform: scale(0.95);
-      border-color: var(--lime);
-    }
+    .total-pill:active { transform: scale(0.95); border-color: var(--lime); }
+    .total-pill strong { display: block; font-size: 15px; font-weight: 800; color: var(--lime); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .total-pill span { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.05em; }
 
-    .total-pill strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--lime);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .total-pill span {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 700;
-      letter-spacing: 0.05em;
-    }
-
-    .pos-strip {
-      padding: 4px 0 8px;
-      background: transparent;
-    }
+    .pos-strip { padding: 4px 0 8px; }
 
     .tabs {
       display: flex;
@@ -408,68 +349,49 @@
       overflow-x: auto;
       scrollbar-width: none;
       padding: 0 12px;
-      background: transparent;
     }
 
     @media (min-width: 768px) {
-      .tabs {
-        padding: 0 20px;
-      }
+      .tabs { padding: 0 20px; }
     }
 
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
+    .tabs::-webkit-scrollbar { display: none; }
 
     .tab {
       flex: 0 0 auto;
       height: 30px;
       padding: 0 12px;
       border-radius: 9px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
 
     .tab.active {
       background: var(--lime-soft);
       border-color: rgba(114, 230, 34, 0.5);
       color: var(--lime);
-      box-shadow: 0 0 16px rgba(114, 230, 34, 0.14);
     }
 
-    .tab span {
-      margin-left: 5px;
-      font-size: 11px;
-      opacity: 0.78;
-      font-variant-numeric: tabular-nums;
-    }
+    .tab span { margin-left: 5px; font-size: 11px; opacity: 0.78; font-variant-numeric: tabular-nums; }
 
-    main {
-      padding: 10px 12px calc(136px + var(--safe-bottom));
-      width: 100%;
-    }
+    main { padding: 10px 12px calc(136px + var(--safe-bottom)); width: 100%; }
 
     @media (min-width: 768px) {
-      main {
-        padding: 12px 20px calc(136px + var(--safe-bottom));
-      }
+      main { padding: 12px 20px calc(136px + var(--safe-bottom)); }
     }
 
-    .section {
-      margin-bottom: 24px;
-    }
+    .section { margin-bottom: 24px; }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 2px 6px;
-      margin-bottom: 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
@@ -494,7 +416,7 @@
       grid-template-columns: repeat(var(--cols), 1fr);
       gap: var(--grid-gap);
       align-items: start;
-      margin-top: 0;
+      margin-top: 6px;
     }
 
     .card {
@@ -510,33 +432,37 @@
     .card.has-stack::before {
       content: "";
       position: absolute;
-      inset: 3px -3px -4px 3px;
+      inset: 3px -3px -3px 3px;
       border-radius: var(--card-radius);
-      background: linear-gradient(155deg, rgba(229, 184, 92, 0.24), rgba(114, 230, 34, 0.14));
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(114, 230, 34, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.12);
       z-index: -1;
       pointer-events: none;
-      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .card.has-stack-deep::after {
+      content: "";
+      position: absolute;
+      inset: 6px -6px -6px 6px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(155deg, rgba(229, 184, 92, 0.24), rgba(201, 28, 36, 0.12));
+      border: 1px solid rgba(229, 184, 92, 0.26);
+      z-index: -2;
+      pointer-events: none;
     }
 
     .card-frame {
       position: relative;
       border-radius: var(--card-radius);
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.025);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-      transition: box-shadow 0.16s ease;
+      background: rgba(255, 255, 255, 0.02);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.09);
     }
 
     @media (hover: hover) {
-      .card:hover {
-        transform: translateY(-3px);
-      }
+      .card:hover { transform: translateY(-3px); }
       .card:hover .card-frame {
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(229, 184, 92, 0.44);
-      }
-      .card.has-stack:hover::before {
-        transform: translate(2px, 2px);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(229, 184, 92, 0.46);
       }
     }
 
@@ -556,9 +482,9 @@
       height: 17px;
       padding: 0 4px;
       border-radius: 999px;
-      background: rgba(9, 12, 10, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: rgba(244, 246, 244, 0.95);
+      background: rgba(9, 12, 10, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f6f4;
       font-size: 9.5px;
       font-weight: 800;
       line-height: 1;
@@ -567,17 +493,15 @@
       justify-content: center;
       pointer-events: none;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
     }
 
-    .card.dragging-source {
-      opacity: 0.22;
-      transform: scale(0.94);
+    .card.has-stack-deep .ver-badge {
+      border-color: rgba(229, 184, 92, 0.55);
+      color: var(--gold);
     }
 
-    .card.drop-target .card-frame {
-      box-shadow: 0 0 0 2px var(--lime);
-    }
+    .card.dragging-source { opacity: 0.22; transform: scale(0.94); }
+    .card.drop-target .card-frame { box-shadow: 0 0 0 2px var(--lime); }
 
     .drag-ghost {
       position: fixed;
@@ -586,23 +510,13 @@
       border-radius: 10px;
       overflow: hidden;
       border: 2px solid var(--lime);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), 0 0 26px rgba(114, 230, 34, 0.35);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82);
       transform: scale(1.08);
     }
 
-    .drag-ghost img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .drag-ghost img { width: 100%; height: auto; display: block; }
 
-    .empty {
-      text-align: center;
-      padding: 64px 24px;
-      color: var(--text-muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
+    .empty { text-align: center; padding: 64px 24px; color: var(--text-muted); font-size: 13px; line-height: 1.55; }
 
     .bottom-dock {
       position: fixed;
@@ -616,45 +530,28 @@
       pointer-events: none;
       z-index: 35;
       padding: 0 14px;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
 
-    .bottom-dock.quiet {
-      opacity: 0.28;
-      transform: translateY(10px);
-    }
-
-    .bottom-dock.quiet:hover,
-    .bottom-dock.quiet:active {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .bottom-dock.quiet { opacity: 0.28; transform: translateY(10px); }
+    .bottom-dock.quiet:hover, .bottom-dock.quiet:active { opacity: 1; transform: translateY(0); }
 
     .cols-dock {
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 20, 17, 0.88) 100%);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: rgba(14, 18, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
       border-radius: 999px;
       padding: 4px 6px 4px 13px;
     }
 
-    .cols-dock-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: rgba(244, 246, 244, 0.8);
-    }
-
-    .cols-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .cols-dock-label { font-size: 11px; font-weight: 700; color: rgba(244, 246, 244, 0.8); }
+    .cols-switch { display: inline-flex; align-items: center; gap: 4px; }
 
     .col-btn {
       width: 34px;
@@ -666,18 +563,12 @@
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .col-btn:active {
-      transform: scale(0.92);
     }
 
     .col-btn.active {
       background: var(--lime);
       border-color: rgba(255, 255, 255, 0.35);
       color: var(--lime-text);
-      box-shadow: 0 2px 12px rgba(114, 230, 34, 0.42);
     }
 
     .fab {
@@ -693,45 +584,26 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 20px rgba(114, 230, 34, 0.3);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58);
       cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease;
     }
 
-    .fab:active {
-      transform: scale(0.95);
-      background: var(--lime-press);
-    }
+    .fab:active { transform: scale(0.95); background: var(--lime-press); }
+    .fab.hidden { display: none; }
 
-    .fab.hidden {
-      display: none;
-    }
-
-    .visually-hidden-input {
-      position: fixed;
-      left: -9999px;
-      top: 0;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-    }
+    .visually-hidden-input { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
 
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.72);
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
 
     .sheet {
       position: fixed;
@@ -739,37 +611,20 @@
       right: 0;
       bottom: 0;
       z-index: 70;
-      background: linear-gradient(175deg, rgba(42, 49, 44, 0.82) 0%, rgba(14, 18, 15, 0.94) 100%);
-      backdrop-filter: blur(28px) saturate(165%);
-      -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: linear-gradient(180deg, rgba(28, 34, 30, 0.96) 0%, rgba(12, 16, 13, 0.99) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.7);
       border-radius: 22px 22px 0 0;
       padding: 10px 16px calc(22px + var(--safe-bottom));
       transform: translateY(100%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       max-width: 560px;
       margin: 0 auto;
     }
 
-    .sheet.open {
-      transform: translateY(0);
-    }
-
-    .sheet-handle {
-      width: 36px;
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.24);
-      margin: 0 auto 14px;
-    }
-
-    .sheet-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      text-align: center;
-    }
+    .sheet.open { transform: translateY(0); }
+    .sheet-handle { width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.24); margin: 0 auto 14px; }
+    .sheet-title { font-size: 14px; font-weight: 800; margin-bottom: 12px; text-align: center; }
 
     .stats-modal {
       position: fixed;
@@ -779,38 +634,26 @@
       width: min(92vw, 400px);
       transform: translate(-50%, -46%) scale(0.96);
       background:
-        radial-gradient(circle at 15% 10%, rgba(185, 24, 34, 0.28), transparent 55%),
-        radial-gradient(circle at 90% 85%, rgba(114, 230, 34, 0.18), transparent 55%),
-        linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(14, 18, 15, 0.89) 100%);
-      backdrop-filter: blur(28px) saturate(175%);
-      -webkit-backdrop-filter: blur(28px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        radial-gradient(circle at 15% 10%, rgba(185, 24, 34, 0.24), transparent 55%),
+        radial-gradient(circle at 90% 85%, rgba(114, 230, 34, 0.14), transparent 55%),
+        rgba(15, 20, 17, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       border-radius: 22px;
       padding: 18px 16px 16px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .stats-modal.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .stats-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .stats-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+    .stats-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 
     .stats-title {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: 22px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
@@ -826,41 +669,20 @@
       cursor: pointer;
     }
 
-    .stats-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+    .stats-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
 
     .stats-chip {
       padding: 9px 8px;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       text-align: center;
     }
 
-    .stats-chip strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--lime);
-      font-variant-numeric: tabular-nums;
-    }
+    .stats-chip strong { display: block; font-size: 16px; font-weight: 900; color: var(--lime); font-variant-numeric: tabular-nums; }
+    .stats-chip span { font-size: 10px; color: var(--text-muted); font-weight: 700; }
 
-    .stats-chip span {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .stats-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
+    .stats-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 
     .stats-row {
       display: grid;
@@ -869,20 +691,14 @@
       gap: 10px;
       padding: 8px 11px;
       border-radius: 10px;
-      background: rgba(12, 15, 13, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(9, 12, 10, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       font-size: 12px;
       font-weight: 700;
     }
 
-    .stats-row.is-top {
-      border-color: rgba(114, 230, 34, 0.42);
-    }
-
-    .stats-short {
-      white-space: nowrap;
-      color: var(--text);
-    }
+    .stats-row.is-top { border-color: rgba(114, 230, 34, 0.42); }
+    .stats-short { white-space: nowrap; color: var(--text); }
 
     .stats-track {
       height: 7px;
@@ -895,33 +711,24 @@
       height: 100%;
       border-radius: 999px;
       background: linear-gradient(90deg, #c91c24 0%, #e5b85c 62%, #72e622 100%);
-      box-shadow: 0 0 10px rgba(114, 230, 34, 0.25);
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .stats-val {
-      text-align: right;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
+    .stats-val { text-align: right; color: var(--gold); font-variant-numeric: tabular-nums; }
 
     .stats-close {
       width: 100%;
       height: 40px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .pos-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .pos-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     .pos-btn {
       display: flex;
@@ -938,41 +745,37 @@
       cursor: pointer;
     }
 
-    .pos-btn.selected,
-    .pos-btn:active {
-      border-color: var(--lime);
-      background: var(--lime-soft);
-      color: var(--lime);
-    }
+    .pos-btn.selected, .pos-btn:active { border-color: var(--lime); background: var(--lime-soft); color: var(--lime); }
 
     .viewer {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background:
-        radial-gradient(ellipse 85% 58% at 50% 44%, rgba(var(--amb-r), var(--amb-g), var(--amb-b), 0.34), transparent 68%),
-        radial-gradient(ellipse 90% 55% at 16% 14%, rgba(185, 24, 34, 0.22), transparent 65%),
-        radial-gradient(ellipse 85% 55% at 88% 86%, rgba(214, 162, 68, 0.16), transparent 65%),
-        rgba(7, 9, 8, 0.94);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: rgba(6, 8, 7, 0.94);
       perspective: 950px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.26s ease, background 0.55s ease;
+      transition: opacity 0.22s ease;
     }
 
-    .viewer.open {
-      opacity: 1;
-      pointer-events: auto;
+    .viewer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 80% 54% at 50% 42%, rgba(var(--amb-r), var(--amb-g), var(--amb-b), 0.34), transparent 68%);
+      opacity: 0.95;
+      transition: opacity 0.3s ease;
     }
+
+    .viewer.open { opacity: 1; pointer-events: auto; }
 
     .viewer-card {
       position: fixed;
       left: 50%;
-      top: calc(43dvh + var(--safe-top) * 0.15);
+      top: calc(40dvh + var(--safe-top) * 0.12);
       width: min(84vw, 340px);
-      height: min(54dvh, 440px);
+      height: min(49dvh, 420px);
       overflow: visible;
       background: transparent;
       border: none;
@@ -982,9 +785,10 @@
       justify-content: center;
       transform-style: preserve-3d;
       touch-action: none;
+      will-change: transform, opacity;
       opacity: 0;
       transform: translate(-50%, -46%) scale(0.92);
-      transition: transform 0.34s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.22s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.2s ease;
     }
 
     .viewer.open .viewer-card {
@@ -992,9 +796,7 @@
       transform: translate(-50%, -50%) scale(1) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     }
 
-    .viewer-card.tilting {
-      transition: none;
-    }
+    .viewer-card.tilting { transition: none; }
 
     .viewer-card img {
       max-width: 100%;
@@ -1005,96 +807,73 @@
       display: block;
       border-radius: 14px;
       pointer-events: none;
-      filter: drop-shadow(0 26px 56px rgba(0, 0, 0, 0.92));
-      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.88));
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .viewer-card img.switching {
-      opacity: 0.28;
-      transform: scale(0.975);
-    }
+    .viewer-card img.switching { opacity: 0.2; transform: scale(0.97); }
 
-    .card-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: 14px;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      background:
-        radial-gradient(
-          circle at var(--gx, 50%) var(--gy, 20%),
-          rgba(255, 255, 255, 0.2) 0%,
-          rgba(255, 255, 255, 0) 56%
-        ),
-        linear-gradient(
-          calc(115deg + var(--foil-shift, 0deg)),
-          rgba(239, 1, 7, 0) 26%,
-          rgba(229, 184, 92, 0.16) 44%,
-          rgba(114, 230, 34, 0.14) 56%,
-          rgba(13, 227, 172, 0) 74%
-        );
-      mix-blend-mode: screen;
-    }
-
-    .viewer-card.tilting .card-glare {
-      opacity: 1;
-    }
+    .card-glare,
+    .foil-sweep { display: none !important; }
 
     .viewer-bottom {
       position: fixed;
       left: 50%;
-      top: calc(43dvh + var(--safe-top) * 0.15 + min(54dvh, 440px) / 2 + 14px);
+      top: calc(40dvh + var(--safe-top) * 0.12 + min(49dvh, 420px) / 2 + 12px);
+      bottom: auto;
       transform: translateX(-50%);
-      width: calc(100% - 32px);
+      width: calc(100% - 28px);
       max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       z-index: 82;
     }
+
+    .ver-counter {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      display: none;
+    }
+
+    .ver-counter.visible { display: block; }
 
     .versions-bar {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       width: 100%;
+      max-height: 118px;
+      overflow-y: auto;
+      scrollbar-width: none;
       padding: 2px 4px;
       touch-action: pan-y;
     }
 
-    .versions-bar.hidden {
-      display: none;
-    }
+    .versions-bar::-webkit-scrollbar { display: none; }
+    .versions-bar.hidden { display: none; }
 
     .ver-thumb {
       position: relative;
       flex: 0 0 auto;
-      width: 44px;
-      height: 60px;
+      width: 40px;
+      height: 54px;
       border-radius: 7px;
       overflow: hidden;
       border: 1.5px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
     }
 
-    .ver-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ver-thumb.previewing {
-      border-color: var(--lime);
-      box-shadow: 0 0 0 2px rgba(114, 230, 34, 0.34), 0 6px 14px rgba(0, 0, 0, 0.45);
-      transform: translateY(-2px) scale(1.04);
-    }
+    .ver-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ver-thumb.previewing { border-color: var(--lime); transform: translateY(-2px) scale(1.04); }
 
     .ver-main-dot {
       position: absolute;
@@ -1104,93 +883,78 @@
       height: 7px;
       border-radius: 50%;
       background: var(--lime);
-      box-shadow: 0 0 6px rgba(114, 230, 34, 0.9);
       display: none;
     }
 
-    .ver-thumb.is-main .ver-main-dot {
-      display: block;
-    }
+    .ver-thumb.is-main .ver-main-dot { display: block; }
 
-    .viewer-edit-bar {
+    .viewer-actions-row {
       display: none;
-      gap: 8px;
-      width: min(86vw, 350px);
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
     }
 
-    .viewer.open .viewer-edit-bar.visible {
-      display: flex;
-    }
+    .viewer.open.has-edit .viewer-actions-row { display: flex; }
 
-    .v-btn-sm {
-      flex: 1;
-      height: 36px;
-      border-radius: 9px;
-      border: 1px solid rgba(114, 230, 34, 0.34);
-      background: var(--lime-soft);
-      color: var(--lime);
-      font-size: 11.5px;
-      font-weight: 700;
+    .v-act-btn {
+      position: relative;
+      overflow: hidden;
+      flex: 1 1 0;
+      height: 44px;
+      border-radius: 13px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      touch-action: none;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
-    .v-btn-sm.set-main {
-      border-color: var(--border-strong);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
+    .v-act-btn:active { transform: scale(0.94); }
+
+    .v-act-btn.add-ver {
+      border-color: rgba(114, 230, 34, 0.38);
+      background: var(--lime-soft);
+      color: var(--lime);
     }
 
-    .v-btn-sm.set-main.active-main {
+    .v-act-btn.set-main.active-main {
       border-color: var(--lime);
       background: var(--lime);
       color: var(--lime-text);
     }
 
-    .v-btn-sm.del-ver {
-      flex: 0 0 auto;
-      padding: 0 11px;
-      border-color: rgba(239, 68, 68, 0.3);
-      background: rgba(239, 68, 68, 0.12);
+    .v-act-btn.del-btn {
+      border-color: rgba(239, 68, 68, 0.34);
+      background: rgba(239, 68, 68, 0.14);
       color: var(--danger);
     }
 
-    .v-btn-sm.del-ver[disabled] {
-      opacity: 0.35;
-      pointer-events: none;
+    .v-act-btn.del-btn.holding {
+      background: rgba(239, 68, 68, 0.32);
+      border-color: var(--danger);
+      transform: scale(0.92);
     }
 
-    .viewer-actions {
-      display: flex;
-      gap: 10px;
-      width: min(86vw, 350px);
+    .del-hint {
+      font-size: 10px;
+      color: rgba(244, 246, 244, 0.45);
+      font-weight: 600;
+      display: none;
     }
 
-    .v-btn {
-      flex: 1;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .viewer.open.has-edit .del-hint { display: block; }
 
-    .v-btn.danger {
-      color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.28);
-      background: rgba(239, 68, 68, 0.12);
-    }
-
-    .form-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .form-col { display: flex; flex-direction: column; gap: 10px; }
 
     .token-input {
       width: 100%;
@@ -1198,7 +962,7 @@
       padding: 0 12px;
       border-radius: 10px;
       border: 1px solid var(--border-strong);
-      background: rgba(12, 16, 13, 0.72);
+      background: rgba(12, 16, 13, 0.8);
       color: var(--text);
       font-size: 12.5px;
       outline: none;
@@ -1215,11 +979,7 @@
       cursor: pointer;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .secondary-btn {
       display: flex;
@@ -1262,9 +1022,7 @@
       top: calc(14px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
-      background: rgba(24, 29, 26, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: rgba(20, 25, 22, 0.94);
       border: 1px solid var(--border-strong);
       color: var(--text);
       font-size: 12px;
@@ -1278,14 +1036,15 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb crimson"></div>
+    <div class="ambient-orb gold"></div>
+    <div class="ambient-orb emerald"></div>
+  </div>
 
   <div class="wrapper">
     <section class="profile-hero">
@@ -1387,7 +1146,7 @@
 
   <div class="sheet" id="posSheet">
     <div class="sheet-handle"></div>
-    <div class="sheet-title" id="posSheetTitle">Выберите позицию</div>
+    <div class="sheet-title">Выберите позицию</div>
     <div class="pos-list" id="posGrid"></div>
   </div>
 
@@ -1415,22 +1174,26 @@
   <div class="viewer" id="viewer">
     <div class="viewer-card" id="viewerCard">
       <img id="viewerImg" src="" alt="" crossorigin="anonymous" />
-      <div class="card-glare" id="cardGlare"></div>
     </div>
 
     <div class="viewer-bottom">
+      <div class="ver-counter" id="verCounter">1 / 1</div>
       <div class="versions-bar hidden" id="versionsBar"></div>
 
-      <div class="viewer-edit-bar" id="viewerEditBar">
-        <label class="v-btn-sm" for="versionInput">+ Версии</label>
-        <button class="v-btn-sm set-main" id="setMainVerBtn" type="button">На сайт</button>
-        <button class="v-btn-sm del-ver" id="delVerBtn" type="button" title="Удалить версию">Уд. вер.</button>
+      <div class="viewer-actions-row" id="viewerActionsRow">
+        <label class="v-act-btn add-ver" for="versionInput" title="Добавить версии">+</label>
+        <button class="v-act-btn set-main" id="setMainVerBtn" type="button" title="Поставить на сайт">✓</button>
+        <button class="v-act-btn del-btn" id="delBtn" type="button" title="Тап — удалить версию, удержание — всю карточку" aria-label="Удалить">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </button>
       </div>
-
-      <div class="viewer-actions" id="viewerActions">
-        <button class="v-btn" id="moveBtn" type="button">Позиция</button>
-        <button class="v-btn danger" id="deleteBtn" type="button">Удалить</button>
-      </div>
+      <div class="del-hint">Удерживайте корзину — удалить всю карточку</div>
     </div>
   </div>
 
@@ -1458,30 +1221,18 @@
     let gridCols = Number(localStorage.getItem("ef_grid_cols")) || 3;
     if (![3, 4, 5, 6].includes(gridCols)) gridCols = 3;
 
-    let state = {
-      avatar: "",
-      avatarVer: 1,
-      banner: "",
-      bannerVer: 1,
-      cards: []
-    };
-
+    let state = { avatar: "", avatarVer: 1, banner: "", bannerVer: 1, cards: [] };
     let activeFilter = "all";
     let pendingPosition = null;
     let activeCardId = null;
     let previewVerIndex = 0;
-    let sheetMode = "add";
     let isDraggingCard = false;
     let verFadeTimer = null;
 
-    if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-      document.addEventListener("pointermove", (e) => {
-        const nx = (e.clientX / window.innerWidth - 0.5) * -14;
-        const ny = (e.clientY / window.innerHeight - 0.5) * -10;
-        document.documentElement.style.setProperty("--px", `${nx.toFixed(1)}px`);
-        document.documentElement.style.setProperty("--py", `${ny.toFixed(1)}px`);
-      }, { passive: true });
-    }
+    const ambCanvas = document.createElement("canvas");
+    ambCanvas.width = 10;
+    ambCanvas.height = 10;
+    const ambCtx = ambCanvas.getContext("2d", { willReadFrequently: true });
 
     function normalizeCard(card) {
       const versions = Array.isArray(card.versions) && card.versions.length > 0
@@ -1510,8 +1261,7 @@
     }
 
     function versionSrc(verObj) {
-      if (verObj.previewDataUrl) return verObj.previewDataUrl;
-      return rawUrl(verObj.path);
+      return verObj.previewDataUrl ? verObj.previewDataUrl : rawUrl(verObj.path);
     }
 
     function getActiveCardImageSrc(card) {
@@ -1519,28 +1269,19 @@
       return versionSrc(norm.versions[norm.mainIndex]);
     }
 
-    function getToken() {
-      return isEditMode ? storedToken.trim() : "";
-    }
+    function getToken() { return isEditMode ? storedToken.trim() : ""; }
 
     function rawUrl(path, ver = "") {
       const cleanPath = path.replace(/^\/+/, "");
       return `https://raw.githubusercontent.com/${GH_OWNER}/${GH_REPO}/${GH_BRANCH}/${cleanPath}${ver ? `?v=${ver}` : ""}`;
     }
 
-    function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    function base64ToUtf8(b64) {
-      return decodeURIComponent(escape(atob(b64.replace(/\s/g, ""))));
-    }
+    function utf8ToBase64(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function base64ToUtf8(b64) { return decodeURIComponent(escape(atob(b64.replace(/\s/g, "")))); }
 
     function setSyncState(mode, label) {
-      const dot = document.getElementById("ghDot");
-      const text = document.getElementById("ghLabel");
-      dot.className = "sync-dot" + (mode ? ` ${mode}` : "");
-      text.textContent = label;
+      document.getElementById("ghDot").className = "sync-dot" + (mode ? ` ${mode}` : "");
+      document.getElementById("ghLabel").textContent = label;
     }
 
     async function ghApiContents(path = "", options = {}, useAuth = true) {
@@ -1548,39 +1289,23 @@
       const cleanPath = path.replace(/^\/+/, "");
       const sep = cleanPath.includes("?") ? "&" : "?";
       const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${cleanPath}${sep}_ts=${Date.now()}`;
-
       const headers = {
         "Accept": "application/vnd.github+json",
         ...(token ? { "Authorization": `Bearer ${token}` } : {}),
         ...(options.headers || {})
       };
-
-      return fetch(url, {
-        ...options,
-        cache: "no-store",
-        headers
-      });
+      return fetch(url, { ...options, cache: "no-store", headers });
     }
 
     async function uploadFileToGitHub(path, base64Data, message) {
       let sha = undefined;
       const check = await ghApiContents(`${path}?ref=${GH_BRANCH}`, {}, true);
-      if (check.ok) {
-        const existing = await check.json();
-        sha = existing.sha;
-      }
-
+      if (check.ok) sha = (await check.json()).sha;
       const res = await ghApiContents(path, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          content: base64Data,
-          branch: GH_BRANCH,
-          ...(sha ? { sha } : {})
-        })
+        body: JSON.stringify({ message, content: base64Data, branch: GH_BRANCH, ...(sha ? { sha } : {}) })
       }, true);
-
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(err.message || `GitHub HTTP ${res.status}`);
@@ -1596,17 +1321,11 @@
         throw new Error(err.message || `GitHub HTTP ${res.status}`);
       }
       const existing = await check.json();
-
       const res = await ghApiContents(path, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message,
-          sha: existing.sha,
-          branch: GH_BRANCH
-        })
+        body: JSON.stringify({ message, sha: existing.sha, branch: GH_BRANCH })
       }, true);
-
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         throw new Error(err.message || `GitHub HTTP ${res.status}`);
@@ -1635,8 +1354,7 @@
               };
             })
           };
-          const jsonStr = JSON.stringify(cleanState, null, 2);
-          await uploadFileToGitHub(MANIFEST_PATH, utf8ToBase64(jsonStr), "Update collection");
+          await uploadFileToGitHub(MANIFEST_PATH, utf8ToBase64(JSON.stringify(cleanState, null, 2)), "Update collection");
           localStorage.setItem("ef_cached_state", JSON.stringify(cleanState));
           setSyncState("", "SYNCED");
         } catch (err) {
@@ -1654,11 +1372,9 @@
         if (!res.ok) return false;
         const files = await res.json();
         if (!Array.isArray(files)) return false;
-
         let changed = false;
         const bannerFile = files.find((f) => /^banner\.(webp|jpg|jpeg|png)$/i.test(f.name));
         const avatarFile = files.find((f) => /^avatar\.(webp|jpg|jpeg|png)$/i.test(f.name));
-
         if (bannerFile && state.banner !== bannerFile.path) {
           state.banner = bannerFile.path;
           state.bannerVer = Date.now();
@@ -1670,9 +1386,7 @@
           changed = true;
         }
         return changed;
-      } catch (e) {
-        return false;
-      }
+      } catch (e) { return false; }
     }
 
     async function syncMissingCardsFromRepo(autoSave = false) {
@@ -1681,19 +1395,13 @@
         if (!res.ok) return 0;
         const files = await res.json();
         if (!Array.isArray(files)) return 0;
-
         const knownPaths = new Set();
-        for (const c of state.cards) {
-          const norm = normalizeCard(c);
-          norm.versions.forEach((v) => knownPaths.add(v.path));
-        }
-
+        for (const c of state.cards) normalizeCard(c).versions.forEach((v) => knownPaths.add(v.path));
         let added = 0;
         for (const f of files) {
           if (f.type === "file" && /\.(webp|jpg|jpeg|png)$/i.test(f.name) && !knownPaths.has(f.path)) {
-            const id = f.name.replace(/\.[^.]+$/, "");
             state.cards.push(normalizeCard({
-              id,
+              id: f.name.replace(/\.[^.]+$/, ""),
               pos: "cmf",
               path: f.path,
               mainIndex: 0,
@@ -1702,14 +1410,9 @@
             added++;
           }
         }
-
-        if (added > 0 && autoSave && isEditMode && storedToken.trim()) {
-          await saveManifestToGitHub();
-        }
+        if (added > 0 && autoSave && isEditMode && storedToken.trim()) await saveManifestToGitHub();
         return added;
-      } catch (e) {
-        return 0;
-      }
+      } catch (e) { return 0; }
     }
 
     async function loadCollection() {
@@ -1730,12 +1433,10 @@
           render();
         } catch (e) {}
       }
-
       try {
         const res = await ghApiContents(`${MANIFEST_PATH}?ref=${GH_BRANCH}`, {}, Boolean(getToken()));
         if (res.ok) {
-          const payload = await res.json();
-          const data = JSON.parse(base64ToUtf8(payload.content));
+          const data = JSON.parse(base64ToUtf8((await res.json()).content));
           state = {
             avatar: data.avatar || "",
             avatarVer: data.avatarVer || 1,
@@ -1744,21 +1445,12 @@
             cards: Array.isArray(data.cards) ? data.cards.map(normalizeCard) : []
           };
         }
-
         const assetsUpdated = await detectAssetsFromRepo();
         const missingAdded = await syncMissingCardsFromRepo(isEditMode && Boolean(storedToken.trim()));
-
-        if (assetsUpdated && isEditMode && storedToken.trim()) {
-          await saveManifestToGitHub();
-        }
-
+        if (assetsUpdated && isEditMode && storedToken.trim()) await saveManifestToGitHub();
         localStorage.setItem("ef_cached_state", JSON.stringify(state));
-        if (missingAdded > 0) {
-          showToast(`Найдено карточек в репозитории: +${missingAdded}`);
-        }
-      } catch (e) {
-        console.error(e);
-      }
+        if (missingAdded > 0) showToast(`Найдено карточек в репозитории: +${missingAdded}`);
+      } catch (e) { console.error(e); }
 
       applyGridColumns(gridCols, false);
       updateEditModeUI();
@@ -1769,14 +1461,11 @@
     function applyGridColumns(cols, save = true) {
       gridCols = cols;
       if (save) localStorage.setItem("ef_grid_cols", String(cols));
-
       const gapMap = { 3: "8px", 4: "6px", 5: "5px", 6: "4px" };
       const radiusMap = { 3: "10px", 4: "8px", 5: "7px", 6: "6px" };
-
       document.documentElement.style.setProperty("--cols", String(cols));
       document.documentElement.style.setProperty("--grid-gap", gapMap[cols] || "8px");
       document.documentElement.style.setProperty("--card-radius", radiusMap[cols] || "10px");
-
       document.querySelectorAll("#colsSwitch .col-btn").forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.cols) === cols);
       });
@@ -1785,23 +1474,16 @@
     function updateEditModeUI() {
       document.getElementById("addBtn").classList.toggle("hidden", !isEditMode);
       document.getElementById("profileMenuBtn").classList.toggle("visible", isEditMode);
-      document.getElementById("viewerActions").style.display = isEditMode ? "flex" : "none";
-      document.getElementById("viewerEditBar").classList.toggle("visible", isEditMode);
-      if (isEditMode) {
-        setSyncState(storedToken.trim() ? "" : "error", storedToken.trim() ? "EDIT" : "NO TOKEN");
-      }
+      viewer.classList.toggle("has-edit", isEditMode);
+      if (isEditMode) setSyncState(storedToken.trim() ? "" : "error", storedToken.trim() ? "EDIT" : "NO TOKEN");
     }
 
     let avatarTapCount = 0;
     let avatarTapResetTimer = null;
-
     document.getElementById("avatarTrigger").addEventListener("click", () => {
       avatarTapCount++;
       clearTimeout(avatarTapResetTimer);
-      avatarTapResetTimer = setTimeout(() => {
-        avatarTapCount = 0;
-      }, 1600);
-
+      avatarTapResetTimer = setTimeout(() => { avatarTapCount = 0; }, 1600);
       if (avatarTapCount >= 5) {
         avatarTapCount = 0;
         if (navigator.vibrate) navigator.vibrate([25, 40, 25]);
@@ -1839,25 +1521,17 @@
             const ratio = img.height / img.width;
             const targetW = Math.min(img.width, maxWidth);
             const targetH = Math.round(targetW * ratio);
-
             const canvas = document.createElement("canvas");
             canvas.width = targetW;
             canvas.height = targetH;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, targetW, targetH);
-
+            canvas.getContext("2d").drawImage(img, 0, 0, targetW, targetH);
             let dataUrl = canvas.toDataURL("image/webp", quality);
             let ext = "webp";
             if (!dataUrl.startsWith("data:image/webp")) {
               dataUrl = canvas.toDataURL("image/jpeg", quality);
               ext = "jpg";
             }
-
-            resolve({
-              dataUrl,
-              base64: dataUrl.split(",")[1],
-              ext
-            });
+            resolve({ dataUrl, base64: dataUrl.split(",")[1], ext });
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -1876,33 +1550,19 @@
             const canvas = document.createElement("canvas");
             canvas.width = targetW;
             canvas.height = targetH;
-            const ctx = canvas.getContext("2d");
-
             const srcRatio = img.width / img.height;
             const dstRatio = targetW / targetH;
             let sx = 0, sy = 0, sw = img.width, sh = img.height;
-
-            if (srcRatio > dstRatio) {
-              sw = img.height * dstRatio;
-              sx = (img.width - sw) / 2;
-            } else {
-              sh = img.width / dstRatio;
-              sy = (img.height - sh) / 2;
-            }
-
-            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+            if (srcRatio > dstRatio) { sw = img.height * dstRatio; sx = (img.width - sw) / 2; }
+            else { sh = img.width / dstRatio; sy = (img.height - sh) / 2; }
+            canvas.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
             let dataUrl = canvas.toDataURL("image/webp", quality);
             let ext = "webp";
             if (!dataUrl.startsWith("data:image/webp")) {
               dataUrl = canvas.toDataURL("image/jpeg", quality);
               ext = "jpg";
             }
-
-            resolve({
-              dataUrl,
-              base64: dataUrl.split(",")[1],
-              ext
-            });
+            resolve({ dataUrl, base64: dataUrl.split(",")[1], ext });
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -1925,22 +1585,18 @@
     function render() {
       document.getElementById("totalCount").textContent = state.cards.length;
       renderTabs();
-
       const content = document.getElementById("content");
       if (state.cards.length === 0) {
         content.innerHTML = `<div class="empty">Состав Arsenal пока пуст.</div>`;
         return;
       }
-
       const visiblePositions = activeFilter === "all"
         ? POSITIONS.filter((p) => state.cards.some((c) => c.pos === p.id))
         : POSITIONS.filter((p) => p.id === activeFilter);
-
       if (visiblePositions.length === 0) {
         content.innerHTML = `<div class="empty">В этой позиции пока нет карточек.</div>`;
         return;
       }
-
       content.innerHTML = visiblePositions.map((pos) => {
         const group = state.cards.filter((c) => c.pos === pos.id);
         return `
@@ -1953,8 +1609,9 @@
               ${group.map((rawCard) => {
                 const norm = normalizeCard(rawCard);
                 const verCount = norm.versions.length;
+                const stackCls = verCount >= 3 ? "has-stack has-stack-deep" : (verCount > 1 ? "has-stack" : "");
                 return `
-                  <div class="card ${verCount > 1 ? "has-stack" : ""}" data-id="${norm.id}" data-pos="${norm.pos}">
+                  <div class="card ${stackCls}" data-id="${norm.id}" data-pos="${norm.pos}">
                     <div class="card-frame">
                       <img src="${getActiveCardImageSrc(norm)}" loading="lazy" alt="" />
                       ${verCount > 1 ? `<span class="ver-badge">${verCount}</span>` : ""}
@@ -1966,52 +1623,27 @@
           </section>
         `;
       }).join("");
-
-      if (isEditMode && storedToken.trim()) {
-        bindSortDrag();
-      }
+      if (isEditMode && storedToken.trim()) bindSortDrag();
     }
 
     function getVisibleCardsSequence() {
       const visiblePositions = activeFilter === "all"
         ? POSITIONS.filter((p) => state.cards.some((c) => c.pos === p.id))
         : POSITIONS.filter((p) => p.id === activeFilter);
-
       const list = [];
       for (const pos of visiblePositions) {
-        for (const c of state.cards.filter((item) => item.pos === pos.id)) {
-          list.push(normalizeCard(c));
-        }
+        for (const c of state.cards.filter((item) => item.pos === pos.id)) list.push(normalizeCard(c));
       }
       return list;
-    }
-
-    function preloadCardVersions(norm) {
-      for (const v of norm.versions) {
-        const src = versionSrc(v);
-        if (src && !src.startsWith("data:")) {
-          const pre = new Image();
-          pre.src = src;
-        }
-      }
     }
 
     function updateViewerAmbilight(imgEl) {
       try {
         if (!imgEl.complete || !imgEl.naturalWidth) return;
-        const c = document.createElement("canvas");
-        c.width = 12;
-        c.height = 12;
-        const ctx = c.getContext("2d");
-        ctx.drawImage(imgEl, 0, 0, 12, 12);
-        const data = ctx.getImageData(0, 0, 12, 12).data;
+        ambCtx.drawImage(imgEl, 0, 0, 10, 10);
+        const data = ambCtx.getImageData(0, 0, 10, 10).data;
         let r = 0, g = 0, b = 0, n = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          r += data[i];
-          g += data[i + 1];
-          b += data[i + 2];
-          n++;
-        }
+        for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i + 1]; b += data[i + 2]; n++; }
         if (n > 0) {
           const viewerEl = document.getElementById("viewer");
           viewerEl.style.setProperty("--amb-r", String(Math.round(r / n)));
@@ -2025,7 +1657,6 @@
       const imgEl = document.getElementById("viewerImg");
       clearTimeout(verFadeTimer);
       const applyColor = () => updateViewerAmbilight(imgEl);
-
       if (immediate || !imgEl.src) {
         imgEl.classList.remove("switching");
         imgEl.onload = applyColor;
@@ -2041,68 +1672,53 @@
           imgEl.classList.remove("switching");
           if (imgEl.complete) applyColor();
         });
-      }, 95);
+      }, 80);
     }
 
     function renderViewerVersions(card, immediateImg = false) {
       const norm = normalizeCard(card);
-      preloadCardVersions(norm);
-
       const bar = document.getElementById("versionsBar");
+      const counter = document.getElementById("verCounter");
       const setMainBtn = document.getElementById("setMainVerBtn");
-      const delVerBtn = document.getElementById("delVerBtn");
 
-      if (previewVerIndex < 0 || previewVerIndex >= norm.versions.length) {
-        previewVerIndex = norm.mainIndex;
-      }
-
+      if (previewVerIndex < 0 || previewVerIndex >= norm.versions.length) previewVerIndex = norm.mainIndex;
       setViewerImageSmooth(versionSrc(norm.versions[previewVerIndex]), immediateImg);
 
       const showBar = norm.versions.length > 1 || isEditMode;
       bar.classList.toggle("hidden", !showBar);
+      counter.classList.toggle("visible", norm.versions.length > 1);
+      counter.textContent = `${previewVerIndex + 1} / ${norm.versions.length}`;
 
       if (showBar) {
-        bar.innerHTML = norm.versions.map((ver, idx) => {
-          const isPreview = idx === previewVerIndex;
-          const isMain = idx === norm.mainIndex;
-          return `
-            <div class="ver-thumb ${isPreview ? "previewing" : ""} ${isMain ? "is-main" : ""}" data-ver-idx="${idx}" title="Версия ${idx + 1}">
-              <img src="${versionSrc(ver)}" alt="" />
-              <span class="ver-main-dot"></span>
-            </div>
-          `;
-        }).join("");
+        bar.innerHTML = norm.versions.map((ver, idx) => `
+          <div class="ver-thumb ${idx === previewVerIndex ? "previewing" : ""} ${idx === norm.mainIndex ? "is-main" : ""}" data-ver-idx="${idx}" title="Версия ${idx + 1}">
+            <img src="${versionSrc(ver)}" alt="" />
+            <span class="ver-main-dot"></span>
+          </div>
+        `).join("");
       }
 
       const isCurrentMain = previewVerIndex === norm.mainIndex;
       setMainBtn.classList.toggle("active-main", isCurrentMain);
-      setMainBtn.textContent = isCurrentMain ? "На сайте ✓" : "На сайт";
-      delVerBtn.disabled = norm.versions.length <= 1;
     }
 
     function resetCardTilt() {
       const vc = document.getElementById("viewerCard");
-      const glare = document.getElementById("cardGlare");
       vc.classList.remove("tilting");
       vc.style.setProperty("--rx", "0deg");
       vc.style.setProperty("--ry", "0deg");
       vc.style.transform = "";
-      glare.style.setProperty("--gx", "50%");
-      glare.style.setProperty("--gy", "20%");
-      glare.style.setProperty("--foil-shift", "0deg");
     }
 
     function openCardViewer(cardId) {
       const idx = state.cards.findIndex((c) => c.id === cardId);
       if (idx === -1) return;
       state.cards[idx] = normalizeCard(state.cards[idx]);
-      const card = state.cards[idx];
-
-      activeCardId = card.id;
-      previewVerIndex = card.mainIndex;
+      activeCardId = state.cards[idx].id;
+      previewVerIndex = state.cards[idx].mainIndex;
       resetCardTilt();
-      renderViewerVersions(card, true);
-
+      renderViewerVersions(state.cards[idx], true);
+      viewer.classList.toggle("has-edit", isEditMode);
       requestAnimationFrame(() => {
         viewer.classList.add("open");
       });
@@ -2113,10 +1729,7 @@
       const seq = getVisibleCardsSequence();
       const curPos = seq.findIndex((c) => c.id === activeCardId);
       if (curPos === -1 || seq.length <= 1) return;
-      const nextPos = direction > 0
-        ? (curPos + 1) % seq.length
-        : (curPos - 1 + seq.length) % seq.length;
-      const nextCard = seq[nextPos];
+      const nextCard = seq[direction > 0 ? (curPos + 1) % seq.length : (curPos - 1 + seq.length) % seq.length];
       activeCardId = nextCard.id;
       previewVerIndex = nextCard.mainIndex;
       renderViewerVersions(nextCard, false);
@@ -2129,18 +1742,12 @@
       const norm = normalizeCard(card);
       if (norm.versions.length <= 1) return;
       if (navigator.vibrate) navigator.vibrate(10);
-      previewVerIndex = direction > 0
-        ? (previewVerIndex + 1) % norm.versions.length
-        : (previewVerIndex - 1 + norm.versions.length) % norm.versions.length;
+      previewVerIndex = direction > 0 ? (previewVerIndex + 1) % norm.versions.length : (previewVerIndex - 1 + norm.versions.length) % norm.versions.length;
       renderViewerVersions(norm, false);
     }
 
     const viewerCard = document.getElementById("viewerCard");
-    const cardGlare = document.getElementById("cardGlare");
-    let gestureStartX = 0;
-    let gestureStartY = 0;
-    let gestureMovedX = 0;
-    let isCardGestureActive = false;
+    let gestureStartX = 0, gestureStartY = 0, gestureMovedX = 0, isCardGestureActive = false;
 
     viewerCard.addEventListener("pointerdown", (e) => {
       if (e.button !== undefined && e.button !== 0) return;
@@ -2155,43 +1762,27 @@
     viewerCard.addEventListener("pointermove", (e) => {
       if (!isCardGestureActive) return;
       const rect = viewerCard.getBoundingClientRect();
-      const dx = e.clientX - gestureStartX;
-      gestureMovedX = dx;
-
+      gestureMovedX = e.clientX - gestureStartX;
       const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-
-      const ry = (relX - 0.5) * 16;
-      const rx = (0.5 - relY) * 16;
-      const shiftX = Math.max(-28, Math.min(28, dx * 0.22));
-      const foilShift = (relX - 0.5) * 44;
-
+      const ry = (relX - 0.5) * 14;
+      const rx = (0.5 - relY) * 14;
+      const shiftX = Math.max(-32, Math.min(32, gestureMovedX * 0.24));
       viewerCard.style.transform = `translate(calc(-50% + ${shiftX}px), -50%) scale(1) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-      cardGlare.style.setProperty("--gx", `${(relX * 100).toFixed(1)}%`);
-      cardGlare.style.setProperty("--gy", `${(relY * 100).toFixed(1)}%`);
-      cardGlare.style.setProperty("--foil-shift", `${foilShift.toFixed(1)}deg`);
     });
 
     function endCardGesture(e) {
       if (!isCardGestureActive) return;
       isCardGestureActive = false;
-      if (e && viewerCard.hasPointerCapture(e.pointerId)) {
-        viewerCard.releasePointerCapture(e.pointerId);
-      }
-
+      if (e && viewerCard.hasPointerCapture(e.pointerId)) viewerCard.releasePointerCapture(e.pointerId);
       const deltaX = gestureMovedX;
       const deltaY = e ? e.clientY - gestureStartY : 0;
-
       resetCardTilt();
-
       if (Math.abs(deltaX) > 54 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && activeCardId) {
         stepViewerCard(deltaX < 0 ? 1 : -1);
         return;
       }
-
-      if (Math.hypot(deltaX, deltaY) < 10) {
-        viewer.classList.remove("open");
-      }
+      if (Math.hypot(deltaX, deltaY) < 10) viewer.classList.remove("open");
     }
 
     viewerCard.addEventListener("pointerup", endCardGesture);
@@ -2199,11 +1790,7 @@
 
     const versionsBar = document.getElementById("versionsBar");
     let verSwipeStartX = 0;
-
-    versionsBar.addEventListener("pointerdown", (e) => {
-      verSwipeStartX = e.clientX;
-    });
-
+    versionsBar.addEventListener("pointerdown", (e) => { verSwipeStartX = e.clientX; });
     versionsBar.addEventListener("pointerup", (e) => {
       if (!activeCardId) return;
       const dx = e.clientX - verSwipeStartX;
@@ -2217,36 +1804,24 @@
           closeAllOverlays();
           return;
         }
-        if (viewer.classList.contains("open")) {
-          viewer.classList.remove("open");
-          return;
-        }
+        if (viewer.classList.contains("open")) { viewer.classList.remove("open"); return; }
       }
       if (!viewer.classList.contains("open")) return;
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        if (e.shiftKey || e.altKey) stepViewerVersion(-1);
-        else stepViewerCard(-1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        if (e.shiftKey || e.altKey) stepViewerVersion(1);
-        else stepViewerCard(1);
-      }
+      if (e.key === "ArrowLeft") { e.preventDefault(); if (e.shiftKey || e.altKey) stepViewerVersion(-1); else stepViewerCard(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); if (e.shiftKey || e.altKey) stepViewerVersion(1); else stepViewerCard(1); }
     });
 
     document.getElementById("content").addEventListener("click", (e) => {
       if (isDraggingCard) return;
       const cardEl = e.target.closest(".card");
-      if (!cardEl) return;
-      openCardViewer(cardEl.dataset.id);
+      if (cardEl) openCardViewer(cardEl.dataset.id);
     });
 
-    document.getElementById("versionsBar").addEventListener("click", (e) => {
+    versionsBar.addEventListener("click", (e) => {
       const thumb = e.target.closest(".ver-thumb");
       if (!thumb || !activeCardId) return;
       const card = state.cards.find((c) => c.id === activeCardId);
       if (!card) return;
-
       if (navigator.vibrate) navigator.vibrate(10);
       previewVerIndex = Number(thumb.dataset.verIdx);
       renderViewerVersions(card, false);
@@ -2256,15 +1831,12 @@
       if (!activeCardId || !isEditMode) return;
       const idx = state.cards.findIndex((c) => c.id === activeCardId);
       if (idx === -1) return;
-
       const norm = normalizeCard(state.cards[idx]);
       if (previewVerIndex < 0 || previewVerIndex >= norm.versions.length) return;
-
       norm.mainIndex = previewVerIndex;
       norm.path = norm.versions[previewVerIndex].path;
       norm.previewDataUrl = norm.versions[previewVerIndex].previewDataUrl || "";
       state.cards[idx] = norm;
-
       localStorage.setItem("ef_cached_state", JSON.stringify(state));
       renderViewerVersions(norm, true);
       render();
@@ -2272,47 +1844,34 @@
       showToast(`Версия ${previewVerIndex + 1} выбрана для сайта`);
     });
 
-    document.getElementById("delVerBtn").addEventListener("click", async () => {
+    async function deleteCurrentVersion() {
       if (!activeCardId || !isEditMode) return;
       const idx = state.cards.findIndex((c) => c.id === activeCardId);
       if (idx === -1) return;
-
       const norm = normalizeCard(state.cards[idx]);
       if (norm.versions.length <= 1) {
-        showToast("Осталась единственная версия");
+        showToast("Последняя версия — удерживайте корзину, чтобы удалить карточку");
         return;
       }
-
       const removedIdx = previewVerIndex;
       const removedVer = norm.versions[removedIdx];
       const prevCard = JSON.parse(JSON.stringify(norm));
-
       norm.versions.splice(removedIdx, 1);
-
-      if (norm.mainIndex === removedIdx) {
-        norm.mainIndex = 0;
-      } else if (norm.mainIndex > removedIdx) {
-        norm.mainIndex -= 1;
-      }
-
+      if (norm.mainIndex === removedIdx) norm.mainIndex = 0;
+      else if (norm.mainIndex > removedIdx) norm.mainIndex -= 1;
       norm.path = norm.versions[norm.mainIndex].path;
       norm.previewDataUrl = norm.versions[norm.mainIndex].previewDataUrl || "";
       previewVerIndex = Math.min(removedIdx, norm.versions.length - 1);
       state.cards[idx] = norm;
-
       localStorage.setItem("ef_cached_state", JSON.stringify(state));
       renderViewerVersions(norm, false);
       render();
-
       try {
         setSyncState("syncing", "DEL VER...");
-        if (removedVer && removedVer.path) {
-          await deleteFileFromGitHub(removedVer.path, `Remove version ${removedIdx + 1} of ${norm.id}`);
-        }
+        if (removedVer && removedVer.path) await deleteFileFromGitHub(removedVer.path, `Remove version ${removedIdx + 1} of ${norm.id}`);
         await saveManifestToGitHub();
         showToast("Версия удалена");
       } catch (err) {
-        console.error(err);
         state.cards[idx] = prevCard;
         previewVerIndex = removedIdx;
         localStorage.setItem("ef_cached_state", JSON.stringify(state));
@@ -2321,17 +1880,71 @@
         setSyncState("error", "ERROR");
         showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
       }
+    }
+
+    async function deleteWholeCard() {
+      if (!activeCardId || !isEditMode) return;
+      const card = normalizeCard(state.cards.find((c) => c.id === activeCardId) || {});
+      const prevCards = [...state.cards];
+      state.cards = state.cards.filter((c) => c.id !== activeCardId);
+      activeCardId = null;
+      viewer.classList.remove("open");
+      localStorage.setItem("ef_cached_state", JSON.stringify(state));
+      render();
+      try {
+        setSyncState("syncing", "DEL CARD...");
+        if (Array.isArray(card.versions)) {
+          for (const v of card.versions) if (v.path) await deleteFileFromGitHub(v.path, `Remove card ${card.id}`);
+        } else if (card.path) await deleteFileFromGitHub(card.path, `Remove card ${card.id}`);
+        await saveManifestToGitHub();
+        showToast("Карточка полностью удалена");
+      } catch (err) {
+        state.cards = prevCards;
+        localStorage.setItem("ef_cached_state", JSON.stringify(state));
+        render();
+        setSyncState("error", "ERROR");
+        showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка удаления: ${err.message}`);
+      }
+    }
+
+    const delBtn = document.getElementById("delBtn");
+    let delHoldTimer = null;
+    let delHoldTriggered = false;
+
+    function clearDelHold() {
+      clearTimeout(delHoldTimer);
+      delHoldTimer = null;
+      delBtn.classList.remove("holding");
+    }
+
+    delBtn.addEventListener("pointerdown", () => {
+      if (!isEditMode || !activeCardId) return;
+      delHoldTriggered = false;
+      delBtn.classList.add("holding");
+      delHoldTimer = setTimeout(() => {
+        delHoldTriggered = true;
+        delBtn.classList.remove("holding");
+        if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+        deleteWholeCard();
+      }, 700);
     });
+
+    delBtn.addEventListener("pointerup", () => {
+      const wasHold = delHoldTriggered;
+      clearDelHold();
+      if (!wasHold) deleteCurrentVersion();
+    });
+
+    delBtn.addEventListener("pointerleave", clearDelHold);
+    delBtn.addEventListener("pointercancel", clearDelHold);
 
     document.getElementById("versionInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length || !activeCardId || !isEditMode) return;
       const cardIdx = state.cards.findIndex((c) => c.id === activeCardId);
       if (cardIdx === -1) return;
-
       let addedCount = 0;
       setSyncState("syncing", `0/${files.length}`);
-
       for (let i = 0; i < files.length; i++) {
         setSyncState("syncing", `${i + 1}/${files.length}`);
         try {
@@ -2339,24 +1952,20 @@
           const norm = normalizeCard(state.cards[cardIdx]);
           const verNum = norm.versions.length + 1;
           const path = `cards/${norm.id}_v${verNum}_${Date.now().toString(36)}_${i}.${ext}`;
-
           await uploadFileToGitHub(path, base64, `Add version ${verNum} for ${norm.id}`);
           norm.versions.push({ path, previewDataUrl: dataUrl });
           previewVerIndex = norm.versions.length - 1;
           state.cards[cardIdx] = norm;
           addedCount++;
-
           localStorage.setItem("ef_cached_state", JSON.stringify(state));
           renderViewerVersions(norm, false);
           render();
         } catch (err) {
-          console.error(err);
           setSyncState("error", "ERROR");
           showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
           break;
         }
       }
-
       e.target.value = "";
       if (addedCount > 0) {
         await saveManifestToGitHub();
@@ -2365,125 +1974,57 @@
     });
 
     function bindSortDrag() {
-      const cardEls = document.querySelectorAll("#content .card");
-
-      cardEls.forEach((cardEl) => {
-        let timer = null;
-        let active = false;
-        let startX = 0;
-        let startY = 0;
-        let ghost = null;
-        let targetEl = null;
-        let siblings = [];
-        let scrollRaf = null;
-        let lastPointerY = 0;
-
-        const cardId = cardEl.dataset.id;
-        const posId = cardEl.dataset.pos;
-
-        const stopAutoScroll = () => {
-          if (scrollRaf) {
-            cancelAnimationFrame(scrollRaf);
-            scrollRaf = null;
-          }
-        };
-
+      document.querySelectorAll("#content .card").forEach((cardEl) => {
+        let timer = null, active = false, startX = 0, startY = 0, ghost = null, targetEl = null, siblings = [], scrollRaf = null, lastPointerY = 0;
+        const cardId = cardEl.dataset.id, posId = cardEl.dataset.pos;
+        const stopAutoScroll = () => { if (scrollRaf) { cancelAnimationFrame(scrollRaf); scrollRaf = null; } };
         const runAutoScroll = () => {
           if (!active) return;
-          const edge = 75;
-          const vh = window.innerHeight;
-          if (lastPointerY < edge) window.scrollBy(0, -8);
-          else if (lastPointerY > vh - edge) window.scrollBy(0, 8);
+          if (lastPointerY < 75) window.scrollBy(0, -8);
+          else if (lastPointerY > window.innerHeight - 75) window.scrollBy(0, 8);
           scrollRaf = requestAnimationFrame(runAutoScroll);
         };
-
         const finishDrag = () => {
-          clearTimeout(timer);
-          stopAutoScroll();
+          clearTimeout(timer); stopAutoScroll();
           cardEl.classList.remove("dragging-source");
-          if (targetEl) {
-            targetEl.classList.remove("drop-target");
-            targetEl = null;
-          }
-          if (ghost) {
-            ghost.remove();
-            ghost = null;
-          }
+          if (targetEl) { targetEl.classList.remove("drop-target"); targetEl = null; }
+          if (ghost) { ghost.remove(); ghost = null; }
           document.removeEventListener("pointermove", onMove);
           document.removeEventListener("pointerup", onUp);
           document.removeEventListener("pointercancel", onUp);
-
-          setTimeout(() => {
-            isDraggingCard = false;
-          }, 60);
+          setTimeout(() => { isDraggingCard = false; }, 60);
         };
-
-        const findClosestCardInGrid = (clientX, clientY) => {
-          let best = null;
-          let bestDist = Infinity;
-
+        const findClosest = (cx0, cy0) => {
+          let best = null, bestDist = Infinity;
           for (const el of siblings) {
             if (el === cardEl) continue;
             const r = el.getBoundingClientRect();
-            const cx = r.left + r.width / 2;
-            const cy = r.top + r.height / 2;
-            const dist = Math.hypot(clientX - cx, clientY - cy);
-            if (dist < Math.max(r.width, r.height) * 0.72 && dist < bestDist) {
-              bestDist = dist;
-              best = el;
-            }
+            const dist = Math.hypot(cx0 - (r.left + r.width / 2), cy0 - (r.top + r.height / 2));
+            if (dist < Math.max(r.width, r.height) * 0.72 && dist < bestDist) { bestDist = dist; best = el; }
           }
           return best;
         };
-
         const onMove = (e) => {
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-
-          if (!active) {
-            if (Math.hypot(dx, dy) > 8) clearTimeout(timer);
-            return;
-          }
-
+          if (!active) { if (Math.hypot(e.clientX - startX, e.clientY - startY) > 8) clearTimeout(timer); return; }
           e.preventDefault();
           lastPointerY = e.clientY;
-
-          if (ghost) {
-            ghost.style.left = `${e.clientX - ghost.offsetWidth / 2}px`;
-            ghost.style.top = `${e.clientY - ghost.offsetHeight / 2}px`;
-          }
-
-          const candidate = findClosestCardInGrid(e.clientX, e.clientY);
-          if (targetEl && targetEl !== candidate) {
-            targetEl.classList.remove("drop-target");
-            targetEl = null;
-          }
-          if (candidate) {
-            candidate.classList.add("drop-target");
-            targetEl = candidate;
-          }
+          if (ghost) { ghost.style.left = `${e.clientX - ghost.offsetWidth / 2}px`; ghost.style.top = `${e.clientY - ghost.offsetHeight / 2}px`; }
+          const cand = findClosest(e.clientX, e.clientY);
+          if (targetEl && targetEl !== cand) { targetEl.classList.remove("drop-target"); targetEl = null; }
+          if (cand) { cand.classList.add("drop-target"); targetEl = cand; }
         };
-
         const onUp = async () => {
-          const wasActive = active;
-          const dropId = targetEl ? targetEl.dataset.id : null;
-          active = false;
-          finishDrag();
-
+          const wasActive = active, dropId = targetEl ? targetEl.dataset.id : null;
+          active = false; finishDrag();
           if (wasActive && dropId && dropId !== cardId) {
             const group = state.cards.filter((c) => c.pos === posId);
             const fromIdx = group.findIndex((c) => c.id === cardId);
             const toIdx = group.findIndex((c) => c.id === dropId);
-
             if (fromIdx !== -1 && toIdx !== -1) {
               const [moved] = group.splice(fromIdx, 1);
               group.splice(toIdx, 0, moved);
-
               const nextCards = [];
-              for (const p of POSITIONS) {
-                if (p.id === posId) nextCards.push(...group);
-                else nextCards.push(...state.cards.filter((c) => c.pos === p.id));
-              }
+              for (const p of POSITIONS) nextCards.push(...(p.id === posId ? group : state.cards.filter((c) => c.pos === p.id)));
               state.cards = nextCards;
               localStorage.setItem("ef_cached_state", JSON.stringify(state));
               render();
@@ -2491,22 +2032,15 @@
             }
           }
         };
-
         cardEl.addEventListener("pointerdown", (e) => {
           if (e.button !== undefined && e.button !== 0) return;
-          startX = e.clientX;
-          startY = e.clientY;
-          lastPointerY = e.clientY;
-
+          startX = e.clientX; startY = e.clientY; lastPointerY = e.clientY;
           timer = setTimeout(() => {
-            active = true;
-            isDraggingCard = true;
+            active = true; isDraggingCard = true;
             if (navigator.vibrate) navigator.vibrate(22);
-
             siblings = Array.from(document.querySelectorAll(`#content .card[data-pos="${posId}"]`));
             const rect = cardEl.getBoundingClientRect();
             cardEl.classList.add("dragging-source");
-
             ghost = document.createElement("div");
             ghost.className = "drag-ghost";
             ghost.style.width = `${rect.width}px`;
@@ -2514,10 +2048,8 @@
             ghost.style.top = `${e.clientY - rect.height / 2}px`;
             ghost.innerHTML = `<img src="${cardEl.querySelector("img").src}" alt="" />`;
             document.body.appendChild(ghost);
-
             runAutoScroll();
           }, 320);
-
           document.addEventListener("pointermove", onMove, { passive: false });
           document.addEventListener("pointerup", onUp);
           document.addEventListener("pointercancel", onUp);
@@ -2526,22 +2058,13 @@
     }
 
     const bottomDock = document.getElementById("bottomDock");
-    let quietTimer = null;
-    let lastScrollY = window.scrollY;
-
+    let quietTimer = null, lastScrollY = window.scrollY;
     window.addEventListener("scroll", () => {
       const y = window.scrollY;
-      if (y > 80 && y >= lastScrollY) {
-        bottomDock.classList.add("quiet");
-      } else {
-        bottomDock.classList.remove("quiet");
-      }
+      bottomDock.classList.toggle("quiet", y > 80 && y >= lastScrollY);
       lastScrollY = y;
-
       clearTimeout(quietTimer);
-      quietTimer = setTimeout(() => {
-        bottomDock.classList.remove("quiet");
-      }, 900);
+      quietTimer = setTimeout(() => bottomDock.classList.remove("quiet"), 900);
     }, { passive: true });
 
     const backdrop = document.getElementById("backdrop");
@@ -2555,32 +2078,22 @@
       const totalCards = norms.length;
       const totalVersions = norms.reduce((sum, c) => sum + c.versions.length, 0);
       const multiCount = norms.filter((c) => c.versions.length > 1).length;
-      const multiShare = totalCards > 0 ? `${Math.round((multiCount / totalCards) * 100)}%` : "0%";
-
       document.getElementById("statsCardsTotal").textContent = String(totalCards);
       document.getElementById("statsVersionsTotal").textContent = String(totalVersions);
-      document.getElementById("statsMultiShare").textContent = multiShare;
-
-      const counts = POSITIONS.map((p) => ({
-        short: p.short,
-        count: norms.filter((c) => c.pos === p.id).length
-      }));
+      document.getElementById("statsMultiShare").textContent = totalCards > 0 ? `${Math.round((multiCount / totalCards) * 100)}%` : "0%";
+      const counts = POSITIONS.map((p) => ({ short: p.short, count: norms.filter((c) => c.pos === p.id).length }));
       const maxCount = Math.max(1, ...counts.map((x) => x.count));
-
       document.getElementById("statsRows").innerHTML = counts.map((item) => {
         const pct = item.count > 0 ? Math.max(8, Math.round((item.count / maxCount) * 100)) : 0;
         const isTop = item.count > 0 && item.count === maxCount;
         return `
           <div class="stats-row ${isTop ? "is-top" : ""}">
             <span class="stats-short">${item.short}</span>
-            <div class="stats-track">
-              <div class="stats-fill" style="width:${pct}%"></div>
-            </div>
+            <div class="stats-track"><div class="stats-fill" style="width:${pct}%"></div></div>
             <b class="stats-val">${item.count}</b>
           </div>
         `;
       }).join("");
-
       backdrop.classList.add("open");
       statsModal.classList.add("open");
     }
@@ -2589,26 +2102,10 @@
     document.getElementById("statsCloseX").addEventListener("click", closeAllOverlays);
     document.getElementById("statsCloseBtn").addEventListener("click", closeAllOverlays);
 
-    function openPosSheet(mode, currentPos = null) {
-      sheetMode = mode;
-      document.getElementById("posSheetTitle").textContent =
-        mode === "add" ? "Выберите позицию" : "Переместить на позицию";
-
-      document.getElementById("posGrid").innerHTML = POSITIONS.map((p) => {
-        if (mode === "add") {
-          return `
-            <label class="pos-btn ${currentPos === p.id ? "selected" : ""}" data-pos="${p.id}" for="fileInput">
-              ${p.label} (${p.short})
-            </label>
-          `;
-        }
-        return `
-          <button class="pos-btn ${currentPos === p.id ? "selected" : ""}" data-pos="${p.id}" type="button">
-            ${p.label} (${p.short})
-          </button>
-        `;
-      }).join("");
-
+    function openAddPosSheet(currentPos = null) {
+      document.getElementById("posGrid").innerHTML = POSITIONS.map((p) =>
+        `<label class="pos-btn ${currentPos === p.id ? "selected" : ""}" data-pos="${p.id}" for="fileInput">${p.label} (${p.short})</label>`
+      ).join("");
       backdrop.classList.add("open");
       posSheet.classList.add("open");
     }
@@ -2631,15 +2128,12 @@
 
     document.getElementById("colsSwitch").addEventListener("click", (e) => {
       const btn = e.target.closest(".col-btn");
-      if (!btn) return;
-      applyGridColumns(Number(btn.dataset.cols), true);
+      if (btn) applyGridColumns(Number(btn.dataset.cols), true);
     });
 
     document.getElementById("filterTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab");
-      if (!btn) return;
-      activeFilter = btn.dataset.filter;
-      render();
+      if (btn) { activeFilter = btn.dataset.filter; render(); }
     });
 
     document.getElementById("addBtn").addEventListener("click", () => {
@@ -2650,114 +2144,43 @@
         profileSheet.classList.add("open");
         return;
       }
-      openPosSheet("add", activeFilter !== "all" ? activeFilter : null);
+      openAddPosSheet(activeFilter !== "all" ? activeFilter : null);
     });
 
-    document.getElementById("posGrid").addEventListener("click", async (e) => {
+    document.getElementById("posGrid").addEventListener("click", (e) => {
       const btn = e.target.closest(".pos-btn");
       if (!btn) return;
-      const chosenPos = btn.dataset.pos;
-
-      if (sheetMode === "add") {
-        pendingPosition = chosenPos;
-        closeAllOverlays();
-      } else if (sheetMode === "move" && activeCardId) {
-        const target = state.cards.find((c) => c.id === activeCardId);
-        if (target) {
-          target.pos = chosenPos;
-          localStorage.setItem("ef_cached_state", JSON.stringify(state));
-          render();
-          await saveManifestToGitHub();
-          showToast("Позиция обновлена");
-        }
-        closeAllOverlays();
-      }
+      pendingPosition = btn.dataset.pos;
+      closeAllOverlays();
     });
 
     document.getElementById("fileInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length || !pendingPosition || !isEditMode) return;
-
       let uploadedCount = 0;
       setSyncState("syncing", `0/${files.length}`);
-
       for (let i = 0; i < files.length; i++) {
         setSyncState("syncing", `${i + 1}/${files.length}`);
         try {
           const { dataUrl, base64, ext } = await processImagePreserveRatio(files[i], 520, 0.88);
           const id = `${Date.now()}_${i}_${Math.random().toString(36).slice(2, 6)}`;
           const path = `cards/${id}.${ext}`;
-
           await uploadFileToGitHub(path, base64, `Add card ${id}`);
-          state.cards.push(normalizeCard({
-            id,
-            pos: pendingPosition,
-            path,
-            previewDataUrl: dataUrl,
-            mainIndex: 0,
-            versions: [{ path, previewDataUrl: dataUrl }]
-          }));
+          state.cards.push(normalizeCard({ id, pos: pendingPosition, path, previewDataUrl: dataUrl, mainIndex: 0, versions: [{ path, previewDataUrl: dataUrl }] }));
           uploadedCount++;
           localStorage.setItem("ef_cached_state", JSON.stringify(state));
           render();
         } catch (err) {
-          console.error(err);
           setSyncState("error", "ERROR");
           showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка: ${err.message}`);
           break;
         }
       }
-
       e.target.value = "";
-      if (uploadedCount > 0) {
-        await saveManifestToGitHub();
-        showToast(`Добавлено карточек: ${uploadedCount}`);
-      }
+      if (uploadedCount > 0) { await saveManifestToGitHub(); showToast(`Добавлено карточек: ${uploadedCount}`); }
     });
 
-    viewer.addEventListener("click", (e) => {
-      if (e.target === viewer) {
-        viewer.classList.remove("open");
-      }
-    });
-
-    document.getElementById("moveBtn").addEventListener("click", () => {
-      const card = state.cards.find((c) => c.id === activeCardId);
-      viewer.classList.remove("open");
-      openPosSheet("move", card ? card.pos : null);
-    });
-
-    document.getElementById("deleteBtn").addEventListener("click", async () => {
-      if (!activeCardId || !isEditMode) return;
-      const card = normalizeCard(state.cards.find((c) => c.id === activeCardId) || {});
-      const prevCards = [...state.cards];
-
-      state.cards = state.cards.filter((c) => c.id !== activeCardId);
-      activeCardId = null;
-      viewer.classList.remove("open");
-      localStorage.setItem("ef_cached_state", JSON.stringify(state));
-      render();
-
-      try {
-        setSyncState("syncing", "DEL...");
-        if (Array.isArray(card.versions)) {
-          for (const v of card.versions) {
-            if (v.path) await deleteFileFromGitHub(v.path, `Remove card ${card.id}`);
-          }
-        } else if (card.path) {
-          await deleteFileFromGitHub(card.path, `Remove card ${card.id}`);
-        }
-        await saveManifestToGitHub();
-        showToast("Карточка удалена");
-      } catch (err) {
-        console.error(err);
-        state.cards = prevCards;
-        localStorage.setItem("ef_cached_state", JSON.stringify(state));
-        render();
-        setSyncState("error", "ERROR");
-        showToast(err.message === "Bad credentials" ? "Bad credentials — проверьте токен" : `Ошибка удаления: ${err.message}`);
-      }
-    });
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.classList.remove("open"); });
 
     document.getElementById("profileMenuBtn").addEventListener("click", () => {
       document.getElementById("tokenInput").value = storedToken;
@@ -2767,11 +2190,8 @@
 
     document.getElementById("saveTokenBtn").addEventListener("click", async () => {
       storedToken = document.getElementById("tokenInput").value.trim();
-      if (storedToken) {
-        localStorage.setItem("ef_gh_token", storedToken);
-      } else {
-        localStorage.removeItem("ef_gh_token");
-      }
+      if (storedToken) localStorage.setItem("ef_gh_token", storedToken);
+      else localStorage.removeItem("ef_gh_token");
       updateEditModeUI();
       closeAllOverlays();
       await loadCollection();
@@ -2783,9 +2203,7 @@
       setSyncState("syncing", "SCAN...");
       const assetsUpdated = await detectAssetsFromRepo();
       const added = await syncMissingCardsFromRepo(true);
-      if (assetsUpdated && !added) {
-        await saveManifestToGitHub();
-      }
+      if (assetsUpdated && !added) await saveManifestToGitHub();
       renderProfileMedia();
       render();
       setSyncState("", "SYNCED");
@@ -2815,10 +2233,7 @@
         document.getElementById("avatarBox").innerHTML = `<img src="${dataUrl}" alt="" />`;
         await saveManifestToGitHub();
         showToast("Аватар обновлён");
-      } catch (err) {
-        setSyncState("error", "ERROR");
-        showToast(`Ошибка: ${err.message}`);
-      }
+      } catch (err) { setSyncState("error", "ERROR"); showToast(`Ошибка: ${err.message}`); }
       e.target.value = "";
     });
 
@@ -2838,10 +2253,7 @@
         bannerEl.hidden = false;
         await saveManifestToGitHub();
         showToast("Шапка обновлена");
-      } catch (err) {
-        setSyncState("error", "ERROR");
-        showToast(`Ошибка: ${err.message}`);
-      }
+      } catch (err) { setSyncState("error", "ERROR"); showToast(`Ошибка: ${err.message}`); }
       e.target.value = "";
     });
 
